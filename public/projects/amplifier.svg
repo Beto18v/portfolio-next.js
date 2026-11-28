@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="amp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080a0e" />
+      <stop offset="50%" stop-color="#0f131a" />
+      <stop offset="100%" stop-color="#06070a" />
+    </linearGradient>
+
+    <!-- Console Hardware Surface -->
+    <linearGradient id="amp-console" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b2029" />
+      <stop offset="4%" stop-color="#141820" />
+      <stop offset="96%" stop-color="#10141b" />
+      <stop offset="100%" stop-color="#0b0e13" />
+    </linearGradient>
+
+    <!-- Deck Panel Surface -->
+    <linearGradient id="amp-panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#171c24" />
+      <stop offset="100%" stop-color="#11151c" />
+    </linearGradient>
+
+    <!-- Slider Track Progress Fill -->
+    <linearGradient id="amp-track-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E05A47" />
+      <stop offset="58%" stop-color="#E05A47" />
+      <stop offset="58.1%" stop-color="#232b38" />
+      <stop offset="100%" stop-color="#232b38" />
+    </linearGradient>
+
+    <!-- Deep Shadow Filter -->
+    <filter id="amp-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#000000" flood-opacity="0.85" />
+    </filter>
+
+    <!-- Terracotta Ambient Glow Filter -->
+    <filter id="amp-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Metallic Brushed Texture Pattern -->
+    <pattern id="amp-tech-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#252e3d" stroke-width="0.7" stroke-opacity="0.25" />
+    </pattern>
+  </defs>
+
+  <!-- Ambient Backdrop -->
+  <rect width="800" height="500" fill="url(#amp-bg)" />
+  <rect width="800" height="500" fill="url(#amp-tech-grid)" />
+
+  <!-- Studio Ambient Glow Behind Hardware -->
+  <circle cx="400" cy="150" r="240" fill="#E05A47" fill-opacity="0.16" filter="blur(80px)" />
+  <circle cx="200" cy="380" r="160" fill="#E05A47" fill-opacity="0.08" filter="blur(60px)" />
+  <circle cx="650" cy="350" r="180" fill="#1e293b" fill-opacity="0.3" filter="blur(70px)" />
+
+  <!-- ─── HARDWARE CONSOLE (Centered & Balanced: 740x456) ─── -->
+  <g transform="translate(30, 22)" filter="url(#amp-shadow)">
+    <!-- Outer Bezel -->
+    <rect width="740" height="456" rx="16" fill="url(#amp-console)" stroke="#2b3547" stroke-width="1.8" />
+    <rect x="2" y="2" width="736" height="452" rx="14" fill="none" stroke="#161c26" stroke-width="1.2" />
+
+    <!-- ─── HEADER BAR ─── -->
+    <g transform="translate(24, 16)">
+      <!-- REAL AMPLIFIER ICON (Vector from icon.svg) -->
+      <g transform="translate(0, 0)">
+        <circle cx="18" cy="18" r="16" fill="none" stroke="#2E3744" stroke-width="1.5" />
+        <circle cx="18" cy="18" r="13.5" fill="#1B2028" stroke="#E05A47" stroke-width="1.6" />
+        <path d="M 9 18 A 9 9 0 0 1 27 18" fill="none" stroke="#E05A47" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 11.5 18 A 6.5 6.5 0 0 1 24.5 18" fill="none" stroke="#F6A89E" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 14 18 A 4 4 0 0 1 22 18" fill="none" stroke="#E05A47" stroke-width="1.2" stroke-linecap="round" />
+        <line x1="18" y1="18" x2="22.5" y2="10.5" stroke="#F6A89E" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="18" cy="18" r="2.5" fill="#E05A47" />
+      </g>
+
+      <!-- App Title & Subtitle -->
+      <text x="46" y="17" fill="#ffffff" font-size="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" letter-spacing="0.4">Amplifier</text>
+      <text x="46" y="32" fill="#E05A47" font-size="10.5" font-family="monospace" font-weight="700" letter-spacing="0.5">STUDIO AUDIO BOOSTER · 600%</text>
+
+      <!-- Right Header Actions -->
+      <g transform="translate(480, 2)">
+        <!-- Domain Chip -->
+        <rect x="0" y="2" width="134" height="26" rx="6" fill="#12161e" stroke="#2a3344" stroke-width="1.2" />
+        <circle cx="14" cy="15" r="3.5" fill="#10b981" />
+        <text x="24" y="19" fill="#cbd5e1" font-size="11" font-family="-apple-system, sans-serif" font-weight="600">youtube.com</text>
+
+        <!-- Power Toggle Button (ON) -->
+        <g transform="translate(144, 1)">
+          <rect width="64" height="28" rx="14" fill="#E05A47" />
+          <circle cx="48" cy="14" r="10" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))" />
+          <text x="16" y="18" fill="#ffffff" font-size="11" font-family="monospace" font-weight="800">ON</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Top Dividing Rule -->
+    <line x1="24" y1="64" x2="716" y2="64" stroke="#222b3a" stroke-width="1.2" />
+
+    <!-- ─── HERO SECTION: VOLUME, VU METER & SLIDER (Zero Overlaps) ─── -->
+    <g transform="translate(24, 76)">
+      <!-- Main Panel Box -->
+      <rect width="692" height="158" rx="12" fill="url(#amp-panel)" stroke="#273244" stroke-width="1.4" />
+
+      <!-- Top Row: Volume Typography & Quick Jump Presets -->
+      <g transform="translate(24, 18)">
+        <!-- Giant Volume -->
+        <text x="0" y="44" fill="#ffffff" font-size="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" letter-spacing="-1.5">350%</text>
+
+        <!-- Subtitle & Level Description -->
+        <g transform="translate(156, 12)">
+          <text x="0" y="12" fill="#E05A47" font-size="12" font-family="monospace" font-weight="800" letter-spacing="1">TAB AUDIO LEVEL</text>
+          <text x="0" y="28" fill="#94a3b8" font-size="11.5" font-family="-apple-system, sans-serif" font-weight="500">Audio context inicializado (Frame 0)</text>
+        </g>
+
+        <!-- Quick Jump Buttons (Aligned on Right) -->
+        <g transform="translate(426, 8)">
+          <rect x="0" y="0" width="50" height="28" rx="6" fill="#141923" stroke="#2c3648" stroke-width="1" />
+          <text x="25" y="18" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="700" text-anchor="middle">100%</text>
+
+          <rect x="56" y="0" width="50" height="28" rx="6" fill="#141923" stroke="#2c3648" stroke-width="1" />
+          <text x="81" y="18" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="700" text-anchor="middle">200%</text>
+
+          <rect x="112" y="0" width="56" height="28" rx="6" fill="#E05A47" fill-opacity="0.25" stroke="#E05A47" stroke-width="1.5" />
+          <text x="140" y="18" fill="#ffffff" font-size="11" font-family="monospace" font-weight="800" text-anchor="middle">300%</text>
+
+          <rect x="174" y="0" width="50" height="28" rx="6" fill="#141923" stroke="#2c3648" stroke-width="1" />
+          <text x="199" y="18" fill="#E05A47" font-size="11" font-family="monospace" font-weight="700" text-anchor="middle">600%</text>
+        </g>
+      </g>
+
+      <!-- Middle Row: 12-Segment Responsive VU Meter (Dedicated Clean Row) -->
+      <g transform="translate(24, 72)">
+        <!-- Green Segments (1-7) -->
+        <rect x="0" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="54" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="108" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="162" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="216" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="270" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <rect x="324" y="0" width="48" height="11" rx="2.5" fill="#10b981" />
+        <!-- Amber Segments (8-9) -->
+        <rect x="378" y="0" width="48" height="11" rx="2.5" fill="#f59e0b" />
+        <rect x="432" y="0" width="48" height="11" rx="2.5" fill="#f59e0b" />
+        <!-- Terracotta Boost Segments (10-11: Active 350%) -->
+        <rect x="486" y="0" width="48" height="11" rx="2.5" fill="#E05A47" filter="url(#amp-glow)" />
+        <rect x="540" y="0" width="48" height="11" rx="2.5" fill="#E05A47" />
+        <!-- Inactive Segment 12 (600% Max) -->
+        <rect x="594" y="0" width="50" height="11" rx="2.5" fill="#1f2735" stroke="#2d374a" stroke-width="1" />
+      </g>
+
+      <!-- Slider Row (Dedicated Clean Row) -->
+      <g transform="translate(24, 98)">
+        <rect y="4" width="644" height="7" rx="3.5" fill="url(#amp-track-fill)" />
+        <!-- Metallic Slider Knob at ~58% (350%) -->
+        <circle cx="374" cy="7.5" r="12" fill="#ffffff" stroke="#E05A47" stroke-width="3.5" filter="drop-shadow(0 2px 6px rgba(0,0,0,0.6))" />
+        <circle cx="374" cy="7.5" r="4" fill="#E05A47" />
+      </g>
+
+      <!-- Bottom Info Row inside Panel: Limiter Pill & Subtext -->
+      <g transform="translate(24, 126)">
+        <!-- DynamicsCompressor Pill (Now cleanly on its own line below the slider) -->
+        <rect x="0" y="0" width="186" height="22" rx="5" fill="#E05A47" fill-opacity="0.16" stroke="#E05A47" stroke-width="1" />
+        <circle cx="12" cy="11" r="3.5" fill="#E05A47" />
+        <text x="22" y="15" fill="#fca5a5" font-size="10" font-family="monospace" font-weight="700">DynamicsCompressorNode</text>
+
+        <text x="198" y="15" fill="#94a3b8" font-size="11" font-family="-apple-system, sans-serif">Limitador anti-distorsión activo sin recorte de señal</text>
+
+        <text x="644" y="15" fill="#64748b" font-size="10.5" font-family="monospace" text-anchor="end">MAX 600% BOOST</text>
+      </g>
+    </g>
+
+    <!-- ─── TONE PRESETS (4 Studio Acoustic Buttons) ─── -->
+    <g transform="translate(24, 248)">
+      <!-- Preset 1: Normal -->
+      <g transform="translate(0, 0)">
+        <rect width="164" height="66" rx="10" fill="#141923" stroke="#283244" stroke-width="1.2" />
+        <circle cx="20" cy="22" r="4" fill="#64748b" />
+        <text x="32" y="26" fill="#e2e8f0" font-size="13.5" font-family="-apple-system, sans-serif" font-weight="700">1. Normal</text>
+        <text x="20" y="47" fill="#64748b" font-size="11" font-family="monospace">Respuesta plana</text>
+      </g>
+
+      <!-- Preset 2: Voice (+9dB) - ACTIVE HIGHLIGHTED -->
+      <g transform="translate(176, 0)">
+        <rect width="164" height="66" rx="10" fill="#E05A47" fill-opacity="0.22" stroke="#E05A47" stroke-width="1.8" />
+        <circle cx="20" cy="22" r="4.5" fill="#E05A47" />
+        <text x="32" y="26" fill="#ffffff" font-size="13.5" font-family="-apple-system, sans-serif" font-weight="800">2. Voz (+9dB)</text>
+        <text x="20" y="47" fill="#fca5a5" font-size="11" font-family="monospace" font-weight="600">2.4 kHz Cursos/Vocal</text>
+      </g>
+
+      <!-- Preset 3: Bass (+11dB) -->
+      <g transform="translate(352, 0)">
+        <rect width="164" height="66" rx="10" fill="#141923" stroke="#283244" stroke-width="1.2" />
+        <circle cx="20" cy="22" r="4" fill="#64748b" />
+        <text x="32" y="26" fill="#e2e8f0" font-size="13.5" font-family="-apple-system, sans-serif" font-weight="700">3. Graves</text>
+        <text x="20" y="47" fill="#64748b" font-size="11" font-family="monospace">110 Hz Música/Cine</text>
+      </g>
+
+      <!-- Preset 4: Night -->
+      <g transform="translate(528, 0)">
+        <rect width="164" height="66" rx="10" fill="#141923" stroke="#283244" stroke-width="1.2" />
+        <circle cx="20" cy="22" r="4" fill="#64748b" />
+        <text x="32" y="26" fill="#e2e8f0" font-size="13.5" font-family="-apple-system, sans-serif" font-weight="700">4. Noche</text>
+        <text x="20" y="47" fill="#64748b" font-size="11" font-family="monospace">Rango comprimido</text>
+      </g>
+    </g>
+
+    <!-- ─── MULTI-TAB AUDIO INSPECTOR & MEMORY ─── -->
+    <g transform="translate(24, 328)">
+      <rect width="692" height="60" rx="10" fill="url(#amp-panel)" stroke="#232d3d" stroke-width="1.2" />
+
+      <g transform="translate(18, 12)">
+        <circle cx="10" cy="18" r="4" fill="#E05A47" />
+        <text x="22" y="16" fill="#ffffff" font-size="13" font-family="-apple-system, sans-serif" font-weight="700">youtube.com/watch?v=conference</text>
+        <text x="22" y="32" fill="#94a3b8" font-size="11" font-family="monospace">Stream activo · Pestaña capturada</text>
+
+        <!-- Level badge -->
+        <rect x="376" y="7" width="66" height="24" rx="5" fill="#E05A47" fill-opacity="0.2" stroke="#E05A47" stroke-width="1" />
+        <text x="409" y="23" fill="#E05A47" font-size="11.5" font-family="monospace" font-weight="800" text-anchor="middle">350%</text>
+
+        <!-- Mute Button -->
+        <rect x="450" y="7" width="86" height="24" rx="5" fill="#1a212d" stroke="#2f3a4e" stroke-width="1" />
+        <text x="493" y="23" fill="#cbd5e1" font-size="11" font-family="-apple-system, sans-serif" font-weight="600" text-anchor="middle">Silenciar</text>
+
+        <!-- Per-site memory pill -->
+        <rect x="544" y="7" width="124" height="24" rx="5" fill="#141923" stroke="#252e3e" stroke-width="1" />
+        <text x="606" y="23" fill="#64748b" font-size="10" font-family="monospace" font-weight="600" text-anchor="middle">MEMORIA AUTO</text>
+      </g>
+    </g>
+
+    <!-- ─── FOOTER BAR (Anchored Perfectly to Right Margin) ─── -->
+    <g transform="translate(24, 412)">
+      <circle cx="6" cy="8" r="3.5" fill="#10b981" />
+      <text x="18" y="12" fill="#94a3b8" font-size="11" font-family="-apple-system, sans-serif" font-weight="500">100% Local-First · TabCapture Mutex · Cero Telemetría</text>
+      <!-- Anchored cleanly to x=692 (matching the panel right edge) -->
+      <text x="692" y="12" fill="#E05A47" font-size="11" font-family="monospace" font-weight="700" text-anchor="end">Web Audio API · Vitest &#x2713;</text>
+    </g>
+  </g>
+</svg>

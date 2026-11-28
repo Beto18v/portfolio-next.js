@@ -1116,6 +1116,215 @@ export const siteConfig: SiteConfig = {
     },
 
     {
+      id: "amplifier",
+      sectionId: "extensions-tools",
+      sectionBadge: {
+        es: "Extensiones & Tools",
+        en: "Extensions & Tools",
+      },
+      statusBadge: {
+        es: "EN PRODUCCIÓN",
+        en: "IN PRODUCTION",
+      },
+      title: {
+        es: "Amplifier",
+        en: "Amplifier",
+      },
+      description: {
+        es: "Amplificador de audio por pestaña y ecualizador de estudio hasta 600% con limitador dinámico anti-distorsión (DynamicsCompressorNode), 4 preajustes acústicos, memoria por dominio y cero telemetría.",
+        en: "Tab-level audio amplifier and studio equalizer boosting volume up to 600% with a dynamic anti-distortion limiter (DynamicsCompressorNode), 4 acoustic presets, per-domain persistence, and zero telemetry.",
+      },
+      image: "/projects/amplifier.svg",
+      imageAlt: {
+        es: "Captura de interfaz de la extensión Amplifier",
+        en: "Interface preview of the Amplifier browser extension",
+      },
+      tags: [
+        "TypeScript",
+        "WXT Framework",
+        "Manifest V3",
+        "Web Audio API",
+        "Offscreen Document",
+        "Local-First",
+        "Vite",
+        "Vitest",
+      ],
+      links: {
+        code: "https://github.com/Beto18v/browser-extensions",
+        demo: "https://github.com/Beto18v/browser-extensions/releases/download/amplifier%401.0.0/amplifier-1.0.0-chrome.zip",
+      },
+      demoLabel: {
+        es: "Descargar (ZIP)",
+        en: "Download (ZIP)",
+      },
+      featured: false,
+      isProduction: true,
+      category: "production",
+      technicalDetails: {
+        commercialImpact: {
+          problem: {
+            es: "Clases grabadas, conferencias, podcasts y transmisiones en vivo sufren frecuentemente de niveles inaudibles aun con el volumen del sistema al 100%, mientras que los amplificadores genéricos causan saturación, chasquidos y distorsión digital destructiva.",
+            en: "Recorded lectures, conferences, podcasts, and livestreams frequently suffer from inaudible levels even at 100% system volume, while generic boosters cause harsh digital clipping, pops, and destructive distortion.",
+          },
+          solution: {
+            es: "Pipeline de audio en Chrome Manifest V3 mediante tabCapture y un documento offscreen con DynamicsCompressorNode encadenado previo al GainNode, elevando la señal hasta 600% sin saturación de altavoces.",
+            en: "Manifest V3 audio pipeline using tabCapture and an offscreen document with DynamicsCompressorNode chained before the GainNode, cleanly amplifying signals up to 600% without speaker clipping.",
+          },
+          valueProposition: {
+            es: "Control de ganancia de 0% a 600% con 4 preajustes tonales de estudio (Voz, Graves, Noche, Normal), persistencia automática por dominio en chrome.storage.local y arquitectura 100% local sin telemetría ni servidores.",
+            en: "0% to 600% gain control with 4 studio acoustic presets (Voice, Bass, Night, Normal), automatic per-domain memory in chrome.storage.local, and 100% local-first privacy with zero telemetry.",
+          },
+        },
+        technicalArchitecture: {
+          description: {
+            es: "Construido con WXT 0.21.5, TypeScript 5.9 y Vite 8 sobre Chrome Manifest V3. Desacopla la interfaz en DOM nativo, un Service Worker coordinador con locks de exclusión mutua para tabCapture, y un documento offscreen dedicado para la Web Audio API.",
+            en: "Built with WXT 0.21.5, TypeScript 5.9, and Vite 8 on Chrome Manifest V3. Decouples native DOM UI, an asynchronous Service Worker with tabCapture mutex locks, and a dedicated offscreen document running the Web Audio API graph.",
+          },
+          components: [
+            {
+              name: "Pipeline de Compresión Anti-Clipping",
+              role: {
+                es: "Cadena de audio que intercala DynamicsCompressorNode (-24dB, ratio 12, attack 3ms, release 250ms) previo al GainNode con rampa exponencial de 5ms para evitar chasquidos acústicos.",
+                en: "Audio graph chaining DynamicsCompressorNode (-24dB threshold, 12 ratio, 3ms attack, 250ms release) before GainNode with 5ms exponential ramps to eliminate acoustic pops.",
+              },
+            },
+            {
+              name: "Gestión de Concurrencia Mutex en tabCapture",
+              role: {
+                es: "Control asíncrono por pestaña (tabCaptureLocks) que serializa solicitudes de captura, previene colisiones con streams activos de Chrome y gestiona reintentos limpios.",
+                en: "Asynchronous per-tab mutex manager (tabCaptureLocks) serializing capture calls, eliminating Chrome stream collisions, and handling clean teardown retries.",
+              },
+            },
+            {
+              name: "Precalentamiento Offscreen y Rendimiento 60-120fps",
+              role: {
+                es: "Inicialización interactiva (latencyHint: interactive) con precalentamiento proactivo al abrir el popup, sincronización del slider vía requestAnimationFrame y cero retraso en el frame 0.",
+                en: "Interactive audio context initialization with proactive offscreen prewarming on popup launch, requestAnimationFrame slider sync, and zero cold-start delay.",
+              },
+            },
+            {
+              name: "Ecualización Biquad y Persistencia por Dominio",
+              role: {
+                es: "Filtros BiquadFilterNode para realce vocal (+9dB @ 2.4kHz) y refuerzo de graves (+11dB @ 110Hz), con persistencia atómica por dominio en chrome.storage.local y soporte de 6 idiomas.",
+                en: "BiquadFilterNode filters for vocal intelligibility (+9dB @ 2.4kHz) and bass boost (+11dB @ 110Hz), with atomic per-site storage in chrome.storage.local and 6-locale i18n.",
+              },
+            },
+          ],
+        },
+        metrics: [
+          { value: "600%", label: { es: "Ganancia Máxima Limpia", en: "Max Clean Gain" } },
+          { value: "5 ms", label: { es: "Rampa de Transición Suave", en: "Smooth Transition Ramp" } },
+          { value: "0 ms", label: { es: "Latencia / Telemetría", en: "Network Lag / Telemetry" } },
+          { value: "100%", label: { es: "Operación Local-First", en: "Local-First Operation" } },
+        ],
+      },
+    },
+
+    {
+      id: "shade",
+      sectionId: "extensions-tools",
+      sectionBadge: {
+        es: "Extensiones & Tools",
+        en: "Extensions & Tools",
+      },
+      statusBadge: {
+        es: "EN PRODUCCIÓN",
+        en: "IN PRODUCTION",
+      },
+      title: {
+        es: "Shade",
+        en: "Shade",
+      },
+      description: {
+        es: "Modo oscuro inteligente para Google Docs, Sheets y Slides que desacopla la interfaz del lienzo de trabajo, sumado a calibración óptica por sitio web (brillo, contraste y calidez) sin recargar la página.",
+        en: "Intelligent dark mode for Google Docs, Sheets, and Slides decoupling toolbars from the document canvas, plus opt-in per-site optical calibration (brightness, contrast, warmth) without page reloads.",
+      },
+      image: "/projects/shade.svg",
+      imageAlt: {
+        es: "Captura de interfaz de la extensión Shade",
+        en: "Interface preview of the Shade browser extension",
+      },
+      tags: [
+        "TypeScript",
+        "WXT Framework",
+        "Manifest V3",
+        "Google Workspace",
+        "Zero-Flashbang",
+        "Local-First",
+        "Vite",
+      ],
+      links: {
+        code: "https://github.com/Beto18v/browser-extensions",
+        demo: "https://github.com/Beto18v/browser-extensions/releases/download/shade%401.0.0/shade-1.0.0-chrome.zip",
+      },
+      demoLabel: {
+        es: "Descargar (ZIP)",
+        en: "Download (ZIP)",
+      },
+      featured: false,
+      isProduction: true,
+      category: "production",
+      technicalDetails: {
+        commercialImpact: {
+          problem: {
+            es: "Las extensiones genéricas de modo oscuro invierten arbitrariamente todo el contenido web, arruinando hojas de cálculo, desvaneciendo documentos de texto e invirtiendo los colores reales de presentaciones y gráficos.",
+            en: "Generic dark mode extensions blindly invert all web content, breaking spreadsheets, washing out text documents, and destroying true color fidelity in presentations and graphics.",
+          },
+          solution: {
+            es: "Motor de desacoplamiento para Google Workspace que oscurece barras de herramientas y menús mientras permite alternar el lienzo entre oscuro o color de papel original, con calibración óptica por sitio opt-in.",
+            en: "Google Workspace hybrid canvas engine darkening toolbars and rulers while allowing instant canvas toggling between dark mode and true original paper colors, combined with opt-in per-site calibration.",
+          },
+          valueProposition: {
+            es: "Protección visual sin alterar la fidelidad de diseño en Google Docs, Sheets y Slides, activación instantánea sin parpadeos blancos (document_start) y persistencia local sin rastreo.",
+            en: "Eye strain reduction with zero distortion of artwork or spreadsheets, instant activation without white flashbangs (document_start), and persistent local settings with zero tracking.",
+          },
+        },
+        technicalArchitecture: {
+          description: {
+            es: "Desarrollado con WXT 0.21.5, TypeScript y Vite sobre Chrome Manifest V3. Arquitectura zero-framework que manipula el DOM nativo con selectores especializados para Google Docs (canvas kix), Sheets (grid container) y Slides (punch viewer).",
+            en: "Built with WXT 0.21.5, TypeScript, and Vite on Chrome Manifest V3. Zero-framework architecture manipulating native DOM with specialized adapters for Google Docs (kix canvas), Sheets (grid container), and Slides (punch viewer).",
+          },
+          components: [
+            {
+              name: "Adaptador Híbrido Google Workspace",
+              role: {
+                es: "Detección automática de docs.google.com con aislamiento selectivo de canvas.kix-canvas-tile-content (Docs), .grid-container (Sheets) y #pages / .punch-viewer-content (Slides).",
+                en: "Automatic docs.google.com detection with selective isolation of canvas.kix-canvas-tile-content (Docs), .grid-container (Sheets), and #pages / .punch-viewer-content (Slides).",
+              },
+            },
+            {
+              name: "Motor Óptico Calibrado",
+              role: {
+                es: "4 preajustes ópticos (Carbon, Warm Paper para lectura diurna sin inversión, Night Shift y Crisp Dark) con ajuste fino de brillo, contraste (50-150%) y calidez (0-100%).",
+                en: "4 optical presets (Carbon, Warm Paper daytime tint without inversion, Night Shift, and Crisp Dark) with real-time brightness, contrast (50-150%), and warmth (0-100%) calibration.",
+              },
+            },
+            {
+              name: "Inyección Zero-Flashbang",
+              role: {
+                es: "Inyección de estilos en document_start para neutralizar destellos blancos al cargar páginas nuevas, preservando colores nativos en imágenes, videos, canvas e iframes.",
+                en: "Style injection at document_start eliminating white flashbangs upon navigation, while preserving natural colors across img, video, canvas, and iframe elements.",
+              },
+            },
+            {
+              name: "Persistencia Opt-In y Soporte Multilingüe",
+              role: {
+                es: "Activación voluntaria por dominio persistida en chrome.storage.local, sistema canónico de 6 idiomas y soporte completo de atajos de teclado (Alt+Shift+S, 1-4, C, R).",
+                en: "Opt-in per-domain persistence in chrome.storage.local, 6-locale i18n system with SVG flags, and full keyboard navigation (Alt+Shift+S, 1-4, C, R).",
+              },
+            },
+          ],
+        },
+        metrics: [
+          { value: "0 ms", label: { es: "Latencia / Telemetría", en: "Network Lag / Telemetry" } },
+          { value: "3", label: { es: "Suites Workspace (Docs, Sheets, Slides)", en: "Workspace Suites (Docs, Sheets, Slides)" } },
+          { value: "4", label: { es: "Preajustes Ópticos Calibrados", en: "Calibrated Optical Presets" } },
+          { value: "100%", label: { es: "Privacidad Local", en: "Local Browser Privacy" } },
+        ],
+      },
+    },
+
+    {
       id: "prompt-drawer",
       sectionId: "extensions-tools",
       sectionBadge: {
@@ -1151,7 +1360,7 @@ export const siteConfig: SiteConfig = {
       ],
       links: {
         code: "https://github.com/Beto18v/browser-extensions",
-        demo: "https://github.com/Beto18v/browser-extensions/releases",
+        demo: "https://github.com/Beto18v/browser-extensions/releases/download/prompt-drawer%401.0.0/prompt-drawer-1.0.0-chrome.zip",
       },
       demoLabel: {
         es: "Descargar (ZIP)",
