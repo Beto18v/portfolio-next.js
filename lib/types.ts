@@ -70,6 +70,7 @@ export type ProjectCodeLink =
 export interface ProjectLinks {
   code?: ProjectCodeLink;
   demo?: string;
+  download?: string;
   extraLinks?: SubModuleLink[];
 }
 

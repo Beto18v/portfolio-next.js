@@ -8,6 +8,8 @@ import { useLenis } from "@/components/shared/lenis-provider";
 import {
   X,
   ExternalLink,
+  Store,
+  Download,
   Github,
   Cpu,
   Target,
@@ -84,6 +86,16 @@ export function ProjectDetailModal({
     : isEs
       ? "Ver sitio"
       : "Visit Site";
+
+  const isStoreLink =
+    project.demoLabel?.en.toLowerCase().includes("store") ||
+    project.demoLabel?.en.toLowerCase().includes("add-ons") ||
+    project.demoLabel?.es.toLowerCase().includes("store") ||
+    project.demoLabel?.es.toLowerCase().includes("add-ons");
+
+  const isDownloadLink =
+    project.demoLabel?.en.toLowerCase().includes("download") ||
+    project.demoLabel?.es.toLowerCase().includes("descargar");
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
@@ -173,8 +185,32 @@ export function ProjectDetailModal({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                      {isStoreLink ? (
+                        <Store className="mr-1.5 h-3.5 w-3.5" />
+                      ) : isDownloadLink ? (
+                        <Download className="mr-1.5 h-3.5 w-3.5" />
+                      ) : (
+                        <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                      )}
                       {demoLabel}
+                    </a>
+                  </Button>
+                )}
+
+                {project.links.download && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full border-border/70 bg-background/50 text-xs font-medium text-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer w-full sm:w-auto justify-center"
+                  >
+                    <a
+                      href={project.links.download}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Download className="mr-1.5 h-3.5 w-3.5 text-primary" />
+                      {isEs ? "Descargar (ZIP)" : "Download (ZIP)"}
                     </a>
                   </Button>
                 )}
