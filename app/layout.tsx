@@ -19,8 +19,30 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nival.is-a.dev"),
   title: siteConfig.seo.title[siteConfig.defaultLocale],
   description: siteConfig.seo.description[siteConfig.defaultLocale],
+  openGraph: {
+    title: siteConfig.seo.title[siteConfig.defaultLocale],
+    description: siteConfig.seo.description[siteConfig.defaultLocale],
+    url: "https://nival.is-a.dev",
+    siteName: "Nicolas Valenzuela",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1901,
+        height: 911,
+        alt: siteConfig.seo.title[siteConfig.defaultLocale],
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.seo.title[siteConfig.defaultLocale],
+    description: siteConfig.seo.description[siteConfig.defaultLocale],
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
