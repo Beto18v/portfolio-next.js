@@ -1739,8 +1739,21 @@ export const siteConfig: SiteConfig = {
   testimonials: [
     {
       id: "rec-1",
+      author: "Cristian Fitata",
+      role: {
+        es: "Ingeniero de software",
+        en: "Software Engineer",
+      },
+      quote: {
+        es: "Tuve el gusto de liderar directamente a Nicolas Valenzuela en proyectos de desarrollo e implementación de soluciones tecnológicas y agentes de IA en ITS Solutions. Durante nuestro trabajo conjunto, demostró un sólido dominio en el desarrollo backend y el despliegue de servicios en producción, asegurando arquitecturas estables, seguras y bien estructuradas. Es un profesional comprometido, propositivo y con gran capacidad para trabajar en equipo y llevar iniciativas técnicas de principio a fin. Lo recomiendo ampliamente para cualquier rol técnico o de ingeniería donde se busque rigor, autonomía y enfoque en resultados.",
+        en: "I had the pleasure of directly leading Nicolas Valenzuela on technology solution and AI agent implementation projects at ITS Solutions. Throughout our time working together, he demonstrated strong command of backend development and production service deployments, ensuring stable, secure, and well-structured architectures. He is a committed, proactive professional with a great ability to collaborate and drive technical initiatives from start to finish. I highly recommend him for any technical or engineering role that values rigor, autonomy, and a results-oriented mindset.",
+      },
+      source: "linkedin",
+      verifiedUrl: "https://www.linkedin.com/in/cristianfitatadev/",
+    },
+    {
+      id: "rec-2",
       author: "Jhon Alexis Mendoza Rojas",
-      avatar: "/testimonials/jhon-alexis.jpg",
       role: {
         es: "Desarrollador de software",
         en: "Software Developer",
@@ -1752,6 +1765,7 @@ export const siteConfig: SiteConfig = {
       source: "linkedin",
       verifiedUrl: "https://www.linkedin.com/in/jhon-alexis-mendoza/",
     },
+
   ],
   contact: {
     email: "nicolasalbertov18@gmail.com",
