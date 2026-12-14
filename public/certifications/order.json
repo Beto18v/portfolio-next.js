@@ -1,5 +1,5 @@
 {
-  "order": ["Sena", "AWS", "IBM", "Big School", "Codigo Facilito"],
+  "order": ["Sena", "AWS", "OpenAI", "IBM", "Codigo Facilito", "Big School"],
   "items": {
     "Sena": [
       "Tecnólogo en Análisis y Desarrollo de Software",
@@ -7,21 +7,28 @@
       "Mitigación y Prevención de Amenazas en Ciberseguridad",
       "Apropiación de Conceptos en Ciberseguridad"
     ],
-    "Big School": [
-      "Desarrollo con IA - Programa con Agentes",
-      "Iniciación al desarrollo con AI",
-      "Ciberseguridad y hacking etico"
+    "AWS": [
+      "Amazon Q Developer Fundamentals (AWS)",
+      "La era de los agentes de IA",
+      "De gamer a experto AWS"
     ],
+    "OpenAI": ["Build With AI - OpenAI API Pathway Completion"],
     "Codigo Facilito": [
       "Curso de AI Engineer",
       "Langchain, el framework de IA para desarrolladores",
       "Curso de ingeniería de prompts",
       "Cómo consumir la API de OpenAI"
+    ],
+    "Big School": [
+      "Desarrollo con IA - Programa con Agentes",
+      "Iniciación al desarrollo con AI",
+      "Ciberseguridad y hacking etico"
     ]
   },
   "cv": [
-    "IBM AI Fundamentals Foundations",
     "Amazon Q Developer Fundamentals (AWS)",
+    "IBM AI Fundamentals Foundations",
+    "Build With AI - OpenAI API Pathway Completion",
     "Desarrollo con IA - Programa con Agentes",
     "Langchain, el framework de IA para desarrolladores",
     "Aplicación de la Calidad del Software en el Proceso de Desarrollo"
