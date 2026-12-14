@@ -62,7 +62,7 @@ const cvDataByLocale: Bilingual<CvTexts> = {
       {
         title: "Arquitecto de IA & Desarrollador Core",
         company: "Nunca Cierro",
-        environment: "Plataforma SaaS · Nov 2025 – Presente · En Producción",
+        environment: "Plataforma SaaS · Nov 2025 – Mar 2026 · En Producción",
         bullets: [
           "Diseñé e implementé la orquestación de agentes con StateGraph compilado en LangGraph, automatizando atención, calificación y agendamiento 24/7 en WhatsApp y Telegram.",
           "Construí un motor RAG multi-tenant con aislamiento estricto, ingesta bajo demanda de documentos y chunking dinámico.",
@@ -220,7 +220,7 @@ const cvDataByLocale: Bilingual<CvTexts> = {
       {
         title: "AI Architect & Core Developer",
         company: "Nunca Cierro",
-        environment: "SaaS Platform · Nov 2025 – Present · In Production",
+        environment: "SaaS Platform · Nov 2025 – Mar 2026 · In Production",
         bullets: [
           "Architected and deployed agent orchestration with compiled LangGraph StateGraph, automating 24/7 support, qualification, and scheduling across WhatsApp and Telegram.",
           "Engineered a multi-tenant RAG engine with strict isolation, on-demand document ingestion, and dynamic chunking.",
