@@ -91,7 +91,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [lenis]);
 
-  const isSpecialPage = pathname === "/cv" || pathname === "/certifications";
+  const isSpecialPage =
+    pathname === "/cv" ||
+    pathname === "/certifications" ||
+    pathname === "/recommendation";
 
   const navItems = [
     { href: `#${siteConfig.sections.skills.id}`, label: skillsNav },

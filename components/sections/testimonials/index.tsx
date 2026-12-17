@@ -169,8 +169,17 @@ export function Testimonials() {
         <div className="mt-10 rounded-xl border border-border/50 bg-background/40 p-4 text-center backdrop-blur-sm">
           <p className="text-xs text-muted-foreground">
             {locale === "es"
-              ? "¿Hemos trabajado juntos en algún proyecto? Puedes dejarme una recomendación en "
-              : "Have we worked together on a project? You can leave a recommendation on "}
+              ? "¿Hemos trabajado juntos en algún proyecto? "
+              : "Have we worked together on a project? "}
+            <Link
+              href="/recommendation"
+              className="font-medium text-accent-teal underline underline-offset-2 hover:text-primary"
+            >
+              {locale === "es"
+                ? "Déjame una recomendación"
+                : "Leave me a recommendation"}
+            </Link>
+            {locale === "es" ? " o hazlo en " : " or do it on "}
             <Link
               href="https://www.linkedin.com/in/beto18v/details/recommendations/"
               target="_blank"
