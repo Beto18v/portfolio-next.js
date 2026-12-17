@@ -173,7 +173,7 @@ export function RecommendContent() {
   const animProps = shouldReduceMotion ? {} : { variants: fadeUp };
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-4rem)] px-4 py-20 md:px-6">
+    <section className="relative isolate px-4 py-12 md:px-6 md:py-16">
       <div className="mx-auto w-full max-w-2xl">
         <motion.div
           className="space-y-8"
@@ -369,7 +369,7 @@ export function RecommendContent() {
             )}
           </motion.form>
 
-          <motion.div className="flex justify-center pb-4" {...animProps}>
+          <motion.div className="flex justify-center" {...animProps}>
             <Button
               asChild
               variant="outline"
