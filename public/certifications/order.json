@@ -9,6 +9,7 @@
     ],
     "AWS": [
       "Amazon Q Developer Fundamentals (AWS)",
+      "IA sin limites",
       "La era de los agentes de IA",
       "De gamer a experto AWS"
     ],
@@ -46,6 +47,9 @@
     "Amazon Q Developer Fundamentals (AWS)": {
       "image": "/badges/aws/aws-knowledge-amazon-q-developer-fundamentals-train.png",
       "url": "https://www.credly.com/badges/410f4584-340f-4c77-b56c-90aed913c08f/public_url"
+    },
+    "IA sin limites": {
+      "image": "/badges/aws/AI Fundamentals.svg"
     }
   }
 }
