@@ -1758,7 +1758,7 @@ export const siteConfig: SiteConfig = {
         es: "Plataforma full-stack para conectar personas con mascotas en adopción, flujo asistido por un chatbot de IA, búsqueda de refugios por geolocalización, gestión de solicitudes y procesamiento de pagos integrado con Wompi.",
         en: "Full-stack platform connecting people with pets available for adoption, AI chatbot-guided flow, shelter search by geolocation, adoption request management, and integrated payment processing with Wompi.",
       },
-      image: "/projects/adoptafacil.jpg",
+      image: "/projects/legacy/adoptafacil.jpg",
       imageAlt: {
         es: "Vista previa del proyecto Adoptafacil",
         en: "Preview of Adoptafacil project",
@@ -1793,7 +1793,7 @@ export const siteConfig: SiteConfig = {
         es: "Editaste un diseño en Canva y necesitás aplicar el mismo cambio a 50 más. Esta herramienta conecta Canva con Google Drive y Sheets para procesar diseños en lote — lo que tomaba horas ahora toma minutos. Ideal para equipos de marketing que manejan volumen.",
         en: "You edited one design in Canva and need the same change across 50 more. This tool connects Canva with Google Drive and Sheets to batch process designs — what took hours now takes minutes. Built for marketing teams handling volume.",
       },
-      image: "/projects/canva-app.jpg",
+      image: "/projects/legacy/canva-app.jpg",
       imageAlt: {
         es: "Vista previa del proyecto Canva App",
         en: "Preview of Canva App project",
@@ -1825,7 +1825,7 @@ export const siteConfig: SiteConfig = {
         es: "Subir, programar y organizar videos en múltiples canales de YouTube desde un solo lugar. Video Programador automatiza todo el pipeline — sube contenido, lo programa en el momento óptimo y mantiene todo organizado. Escala con la cantidad de canales que manejes.",
         en: "Upload, schedule and organize videos across multiple YouTube channels from one place. Video Programmer automates the entire pipeline — uploads content, schedules it at the right time and keeps everything organized. Scales with however many channels you run.",
       },
-      image: "/projects/video-programmer.jpg",
+      image: "/projects/legacy/video-programmer.jpg",
       imageAlt: {
         es: "Vista previa del proyecto Video Programador",
         en: "Preview of Video Programmer project",
