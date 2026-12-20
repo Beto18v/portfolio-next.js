@@ -9,9 +9,9 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { Contact } from "@/components/sections/contact";
 
 const sections = [
-  { id: "skills", Component: Skills },
-  { id: "stats", Component: Stats },
   { id: "projects", Component: Projects },
+  { id: "stats", Component: Stats },
+  { id: "skills", Component: Skills },
   { id: "solutions", Component: Solutions },
   { id: "testimonials", Component: Testimonials },
   { id: "contact", Component: Contact },

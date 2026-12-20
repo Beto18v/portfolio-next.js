@@ -1849,6 +1849,19 @@ export const siteConfig: SiteConfig = {
   testimonials: [
     {
       id: "rec-1",
+      author: "Punto frío m&c",
+      role: {
+        es: "Gerente",
+        en: "Manager",
+      },
+      quote: {
+        es: "Nos realizó la aplicación para llevar todas las cuentas , inventarios y gastos del negocio , es excelente la aplicación , tiene todo lo que necesitas , modificas inventario , consumes los productos en tiempo real , te avisa cuando el stock ya está próximo a quedar en 0 la verdad es excelente el trabajo.",
+        en: "He developed an excellent application for managing all the accounts, inventaries, and expenses of the business. It has everything you need, allows you to update inventory in real-time, consume products as they are used, and alerts you when the stock is about to run out. The work is truly outstanding.",
+      },
+      source: "direct",
+    },
+    {
+      id: "rec-2",
       author: "Cristian Fitata",
       role: {
         es: "Ingeniero de software",
@@ -1862,7 +1875,7 @@ export const siteConfig: SiteConfig = {
       verifiedUrl: "https://www.linkedin.com/in/cristianfitatadev/",
     },
     {
-      id: "rec-2",
+      id: "rec-3",
       author: "Jhon Alexis Mendoza Rojas",
       role: {
         es: "Desarrollador de software",

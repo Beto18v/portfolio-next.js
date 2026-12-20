@@ -97,8 +97,8 @@ export function Navbar() {
     pathname === "/recommendation";
 
   const navItems = [
-    { href: `#${siteConfig.sections.skills.id}`, label: skillsNav },
     { href: `#${siteConfig.sections.projects.id}`, label: projectsNav },
+    { href: `#${siteConfig.sections.skills.id}`, label: skillsNav },
     { href: `#${siteConfig.sections.solutions.id}`, label: solutionsNav },
     { href: `#${siteConfig.sections.contact.id}`, label: contactNav },
   ];
