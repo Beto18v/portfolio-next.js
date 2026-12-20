@@ -38,7 +38,9 @@ export function Testimonials() {
   }
 
   const sectionConfig = siteConfig.sections.testimonials;
-  const sectionBadge = sectionConfig ? sectionConfig.badge[locale] : "Testimonios";
+  const sectionBadge = sectionConfig
+    ? sectionConfig.badge[locale]
+    : "Testimonios";
   const sectionTitle = sectionConfig
     ? sectionConfig.title[locale]
     : "Lo que dicen quienes han trabajado conmigo";
@@ -140,24 +142,34 @@ export function Testimonials() {
                   aria-hidden="true"
                 />
 
-                {/* Footer de la tarjeta con link verificable */}
-                {t.verifiedUrl && (
+                {/* Footer de la tarjeta: link verificable o nota de origen
+                    directo, para que todas las tarjetas mantengan el mismo
+                    ritmo visual (divisor + banda inferior). */}
+                {(t.verifiedUrl || t.source === "direct") && (
                   <div className="relative z-1 mt-6 border-t border-border/50 pt-4">
-                    <Link
-                      href={t.verifiedUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-teal transition-colors hover:text-primary"
-                    >
-                      {t.source === "linkedin"
-                        ? locale === "es"
-                          ? "Ver en LinkedIn"
-                          : "View on LinkedIn"
-                        : locale === "es"
-                          ? "Verificar recomendación"
-                          : "Verify recommendation"}
-                      <ExternalLink className="h-3 w-3" />
-                    </Link>
+                    {t.verifiedUrl ? (
+                      <Link
+                        href={t.verifiedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-6 items-center gap-1.5 text-xs font-medium text-accent-teal transition-colors hover:text-primary"
+                      >
+                        {t.source === "linkedin"
+                          ? locale === "es"
+                            ? "Ver en LinkedIn"
+                            : "View on LinkedIn"
+                          : locale === "es"
+                            ? "Verificar recomendación"
+                            : "Verify recommendation"}
+                        <ExternalLink className="h-3 w-3" />
+                      </Link>
+                    ) : (
+                      <p className="flex h-6 items-center text-xs font-medium text-muted-foreground">
+                        {locale === "es"
+                          ? "Recomendación del negocio"
+                          : "Direct recommendation from the business"}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
