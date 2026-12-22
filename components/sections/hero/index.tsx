@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { siteConfig } from "@/lib/site";
 import Link from "next/link";
 import { Github, MapPin, FileText, Award, CalendarClock } from "lucide-react";
@@ -15,7 +14,7 @@ import {
 import { fadeUp, staggerContainer } from "@/lib/motion";
 import { SplitTextTitle } from "./components/split-text-title";
 import { MagneticButton } from "./components/magnetic-button";
-import { ProjectPreview } from "./components/project-preview";
+import { DotPortrait } from "./components/dot-portrait";
 
 export function Hero() {
   const { locale } = useLocale();
@@ -53,9 +52,7 @@ export function Hero() {
   const springTapScale = !shouldReduceMotion ? { scale: 0.98 } : undefined;
 
   return (
-    <section
-      className="relative isolate flex h-[calc(100svh-64px)] items-center overflow-hidden px-4 pt-10 md:px-6 md:pt-8"
-    >
+    <section className="relative isolate flex h-[calc(100svh-64px)] items-center overflow-hidden px-4 pt-10 md:px-6 md:pt-8">
       {/* Fondo: cuadrícula ámbar grande. */}
       <div
         className="hero-grid absolute inset-0 z-0 pointer-events-none"
@@ -268,11 +265,11 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right: production work preview (desktop only — on mobile the
-              Projects section below already shows the work, and hiding it
-              lets the hero fit exactly one viewport) */}
+          {/* Right: halftone portrait (desktop only — on mobile the hero
+              stays copy-only and Projects below owns the work; hiding this
+              keeps the hero to exactly one viewport) */}
           <div className="hidden lg:col-span-5 lg:block lg:pl-2">
-            <ProjectPreview />
+            <DotPortrait />
           </div>
         </div>
       </div>

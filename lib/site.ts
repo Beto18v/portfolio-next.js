@@ -55,12 +55,6 @@ export const siteConfig: SiteConfig = {
       { es: "Full Stack", en: "Full Stack" },
       { es: "Automatización", en: "Automation" },
     ],
-    workPreview: {
-      title: {
-        es: "Proyectos en producción",
-        en: "Production work",
-      },
-    },
     primaryCTA: {
       label: {
         es: "Agendar llamada",

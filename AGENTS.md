@@ -61,3 +61,27 @@ Antes de dar por finalizada cualquier modificación en el código o responder al
    npm run build
    ```
    *Verificar que la compilación (Turbopack) genere todas las páginas estáticas (SSG/SSR) con código de salida 0.*
+
+---
+
+## 4. Desarrollo Modular por Partes
+
+El proyecto es grande y crece con cada iteración; el trabajo monolítico (specs gigantes, archivos que lo abarcan todo) es la principal causa de timeouts, cambios parciales difíciles de revisar y cruces entre agentes. Por eso el desarrollo se divide en partes.
+
+1. **Tareas en tranches acotadas:**
+   * Dividir cualquier tarea de más de ~1 archivo o ~15 min de esfuerzo en tranches secuenciales con scope explícito ("solo estos archivos, solo estos ítems").
+   * Cada tranche debe terminar con los gates (sección 3) en verde y un reporte antes de lanzar la siguiente.
+   * Es preferible avanzar en partes pequeñas verificadas que en una sola entrega grande sin reporte.
+
+2. **Paralelismo solo sin cruces:**
+   * Trabajos en paralelo (p. ej. refactors independientes) **solo** si sus conjuntos de archivos son disjuntos.
+   * Antes de lanzar un agente en paralelo con otro, verificar con `grep`/`git status` que ningún archivo compartido, dependencia ni gate (`npm run build`) se vea afectado por ambos.
+   * Si hay duda sobre el cruce → secuencial, nunca paralelo.
+
+3. **Archivos grandes → dividirlos:**
+   * Ningún archivo de configuración o contenido debe crecer de forma indefinida. Cuando un archivo supere su tamaño razonable (p. ej. `lib/site.ts` con todo el contenido del sitio), **extraerlo en submódulos** por dominio (secciones, testimonios, proyectos, etc.).
+   * Mantener la superficie pública estable: re-exportar desde el módulo original para no romper consumidores.
+   * Aplicar el mismo criterio a componentes: si un componente supera ~300 líneas, considerar extraer subcomponentes o helpers.
+
+4. **Un solo writer por archivo:**
+   * Nunca dos agentes escriben el mismo archivo simultáneamente. El paralelismo divide archivos, no los replica.

@@ -39,9 +39,6 @@ export interface HeroConfig {
   subtitle: LocalizedText;
   badge: LocalizedText;
   proof: LocalizedText[];
-  workPreview: {
-    title: LocalizedText;
-  };
   primaryCTA: {
     label: LocalizedText;
     href: string;
