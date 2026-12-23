@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale } from "@/components/shared/locale-provider";
+import { useLocale, useT } from "@/components/shared/locale-provider";
+import { siteConfig } from "@/lib/site";
+import {
+  certificationCount,
+  certificationsPage,
+} from "@/lib/site/certifications";
 import { ArrowLeft, Award, ExternalLink, Folder } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -24,30 +29,18 @@ export function CertificationsContent({
     null,
   );
 
-  const title = locale === "es" ? "Certificaciones" : "Certifications";
-  const subtitle =
-    locale === "es"
-      ? "Formación continua y certificaciones profesionales"
-      : "Continuous learning and professional certifications";
-  const backLabel = locale === "es" ? "Volver al inicio" : "Back to home";
-  const backToInstitutions =
-    locale === "es" ? "Volver a instituciones" : "Back to institutions";
-  const emptyLabel =
-    locale === "es"
-      ? "No hay certificaciones disponibles por el momento."
-      : "No certifications available at the moment.";
-  const verifyLabel =
-    locale === "es" ? "Verificar certificado" : "Verify certificate";
-  const credentialLabel =
-    locale === "es" ? "Ver certificado" : "View certificate";
+  const badgeLabel = certificationsPage.badge[locale];
+  const title = certificationsPage.title[locale];
+  const subtitle = certificationsPage.subtitle[locale];
+  const backLabel = certificationsPage.back[locale];
+  const backToInstitutions = certificationsPage.backToInstitutions[locale];
+  const emptyLabel = certificationsPage.empty[locale];
+  const verifyLabel = certificationsPage.verify[locale];
+  const credentialLabel = certificationsPage.credential[locale];
+  const pdfLabel = certificationsPage.pdf[locale];
+  const goBackLabel = useT(siteConfig.labels.goBack);
   const certificationsCount = (count: number) =>
-    count === 1
-      ? locale === "es"
-        ? "1 certificado"
-        : "1 certificate"
-      : locale === "es"
-        ? `${count} certificados`
-        : `${count} certificates`;
+    certificationCount(count, locale);
 
   const animProps = shouldReduceMotion ? {} : { variants: fadeUp };
 
@@ -63,7 +56,7 @@ export function CertificationsContent({
           {/* ── Header ── */}
           <motion.div className="space-y-3 text-center" {...animProps}>
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
-              {locale === "es" ? "Formación" : "Education"}
+              {badgeLabel}
             </p>
             <h1 className="text-3xl font-bold tracking-tight text-gradient md:text-4xl">
               {title}
@@ -83,7 +76,7 @@ export function CertificationsContent({
                     // PDF certs link to the file; badge-only creds link to the
                     // verification URL. Sub-label names the action accordingly.
                     const certHref = cert.file ?? cert.badge?.url;
-                    const certSubLabel = cert.file ? "PDF" : credentialLabel;
+                    const certSubLabel = cert.file ? pdfLabel : credentialLabel;
                     // Icon link naming: real certificates verify; badge-only
                     // credentials are named per-credential (unique + accurate).
                     const iconAriaLabel = cert.file
@@ -289,7 +282,7 @@ export function CertificationsContent({
           size="icon"
           onClick={() => router.push("/")}
           className="h-10 w-10 rounded-full shadow-lg shadow-slate-400/20"
-          aria-label={locale === "es" ? "Volver atrás" : "Go back"}
+          aria-label={goBackLabel}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>

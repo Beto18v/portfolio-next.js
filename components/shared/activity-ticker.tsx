@@ -5,66 +5,13 @@ import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/lib/site";
 import { useLocale, useT } from "@/components/shared/locale-provider";
+import { tickerEvents } from "@/lib/site/activity";
 import type { Locale } from "@/lib/types";
-
-interface TickerEvent {
-  project: string;
-  action: Record<Locale, string>;
-  result: string;
-}
-
-/**
- * Events reflect the REAL infrastructure behind the portfolio:
- * - cloudflare — edge routing for this site (nival.is-a.dev)
- * - azure — Dinerance backend
- * - supabase — Dinerance database
- * - vercel — Dinerance frontend
- * - hetzner — nunca-cierro environment
- * - github — Actions CI
- * - n8n — LinkedIn automation
- */
-const TICKER_EVENTS: TickerEvent[] = [
-  {
-    project: "cloudflare",
-    action: { es: "nival.is-a.dev · edge", en: "nival.is-a.dev · edge" },
-    result: "✓ 99.98%",
-  },
-  {
-    project: "azure",
-    action: { es: "back de dinerance", en: "dinerance backend" },
-    result: "✓",
-  },
-  {
-    project: "supabase",
-    action: { es: "db de dinerance", en: "dinerance database" },
-    result: "✓",
-  },
-  {
-    project: "vercel",
-    action: { es: "front de dinerance", en: "dinerance frontend" },
-    result: "✓",
-  },
-  {
-    project: "hetzner",
-    action: { es: "entorno de nunca-cierro", en: "nunca-cierro environment" },
-    result: "✓ 24/7",
-  },
-  {
-    project: "github",
-    action: { es: "actions · CI", en: "actions · CI" },
-    result: "✓",
-  },
-  {
-    project: "n8n",
-    action: { es: "automatización · linkedin", en: "linkedin automation" },
-    result: "✓",
-  },
-];
 
 function TickerStrip({ locale }: { locale: Locale }) {
   return (
     <div className="flex w-max items-center">
-      {TICKER_EVENTS.map((event, i) => (
+      {tickerEvents.map((event, i) => (
         <span key={`${event.project}-${i}`} className="flex items-center">
           <span className="inline-flex items-center gap-2.5 px-6 md:px-8">
             <span className="font-mono text-accent">{event.project}</span>

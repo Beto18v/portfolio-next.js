@@ -7,6 +7,10 @@ import { useLocale } from "@/components/shared/locale-provider";
 import { useLenis } from "@/components/shared/lenis-provider";
 import { siteConfig } from "@/lib/site";
 import {
+  n8nTechStack,
+  n8nWorkflowsModal as COPY,
+} from "@/lib/site/modals";
+import {
   X,
   Workflow,
   Clock,
@@ -62,15 +66,12 @@ export function N8nWorkflowsModal({
   const [viewMode, setViewMode] = useState<"visual" | "json">("visual");
   const [copied, setCopied] = useState(false);
 
-  const isEs = locale === "es";
+  const t = (key: keyof typeof COPY) => COPY[key][locale];
+  const closeLabel = siteConfig.labels.close[locale];
   const n8nProject = siteConfig.projects.find((p) => p.id === "n8n-pipelines");
-  const displayTitle =
-    n8nProject?.title[locale] ?? (isEs ? "Flujos n8n" : "Workflows n8n");
+  const displayTitle = n8nProject?.title[locale] ?? t("fallbackTitle");
   const displayDesc =
-    n8nProject?.description[locale] ??
-    (isEs
-      ? "Automatizaciones que trabajan solas a diario. Encuentran y filtran clientes potenciales, crean y programan publicaciones en LinkedIn y envían alertas inmediatas por Telegram ante cualquier error."
-      : "Autonomous automations working daily: finds and filters potential leads, creates and schedules LinkedIn posts, and dispatches instant Telegram alerts upon errors.");
+    n8nProject?.description[locale] ?? t("fallbackDescription");
 
   const currentWorkflow: N8nWorkflowConfig = n8nWorkflows[activeTab];
   const jsonString = JSON.stringify(currentWorkflow.rawJson, null, 2);
@@ -120,7 +121,7 @@ export function N8nWorkflowsModal({
                 {displayTitle}
               </span>
               <span className="hidden sm:inline-block font-mono text-[11px] text-muted-foreground truncate">
-                · {n8nProject?.sectionBadge?.[locale] ?? (isEs ? "IA & Automatización" : "AI & Automation")}
+                · {n8nProject?.sectionBadge?.[locale] ?? t("fallbackSection")}
               </span>
             </div>
 
@@ -128,7 +129,7 @@ export function N8nWorkflowsModal({
             <div className="flex items-center gap-3 shrink-0">
               <span className="hidden items-center gap-1.5 rounded-full border border-green/30 bg-green/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-green sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-green animate-pulse" />
-                {isEs ? "EN PRODUCCIÓN" : "IN PRODUCTION"}
+                {t("inProduction")}
               </span>
 
               {/* Red Close Button */}
@@ -136,8 +137,8 @@ export function N8nWorkflowsModal({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="group relative flex h-4 w-4 items-center justify-center rounded-full bg-red-500/80 transition-all hover:bg-red-400 hover:scale-110 cursor-pointer shadow-[0_0_8px_rgba(239,68,68,0.5)] border border-red-400/40"
-                title={isEs ? "Cerrar" : "Close"}
-                aria-label={isEs ? "Cerrar" : "Close"}
+                title={closeLabel}
+                aria-label={closeLabel}
               >
                 <X className="h-2.5 w-2.5 text-white/90 transition-opacity" />
               </button>
@@ -163,9 +164,7 @@ export function N8nWorkflowsModal({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-primary">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    {isEs
-                      ? "Flujos Autónomos · Hetzner VPS Self-Hosted"
-                      : "Autonomous Workflows · Hetzner VPS Self-Hosted"}
+                    {t("tagline")}
                   </span>
                 </div>
                 <DialogPrimitive.Title className="font-display text-2xl font-bold tracking-tight text-gradient sm:text-3xl">
@@ -228,7 +227,7 @@ export function N8nWorkflowsModal({
                     )}
                   >
                     <ListTree className="h-3 w-3" />
-                    <span>{locale === "es" ? "Diagrama" : "Diagram"}</span>
+                    <span>{t("diagram")}</span>
                   </button>
                   <button
                     type="button"
@@ -254,7 +253,7 @@ export function N8nWorkflowsModal({
                   className="h-7 rounded-lg px-2.5 text-xs hover:border-primary/50 hover:bg-primary/10 hover:text-primary cursor-pointer"
                 >
                   <Download className="mr-1 h-3.5 w-3.5" />
-                  <span>{locale === "es" ? "Descargar" : "Download"}</span>
+                  <span>{t("download")}</span>
                 </Button>
               </div>
             </div>
@@ -263,17 +262,13 @@ export function N8nWorkflowsModal({
             <div className="mb-5">
               <div className="mb-1 flex items-center gap-2">
                 <span className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-                  {activeTab === "pipeline1"
-                    ? "Pipeline 01"
-                    : activeTab === "pipeline2"
-                      ? "Pipeline 02"
-                      : "Pipeline 03"}
+                  {`Pipeline ${activeTab.slice(-1).padStart(2, "0")}`}
                 </span>
                 <span className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
                   {currentWorkflow.badge[locale]}
                 </span>
                 <span className="font-mono text-[10px] text-muted-foreground">
-                  ({currentWorkflow.nodeCount} {locale === "es" ? "nodos n8n" : "n8n nodes"})
+                  ({currentWorkflow.nodeCount} {t("nodesSuffix")})
                 </span>
               </div>
               <h4 className="text-lg font-bold text-foreground sm:text-xl">
@@ -290,9 +285,7 @@ export function N8nWorkflowsModal({
                 {/* Steps Timeline */}
                 <div>
                   <h5 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {locale === "es"
-                      ? "Pasos del flujo en n8n"
-                      : "Workflow steps in n8n"}
+                    {t("stepsTitle")}
                   </h5>
                   <div
                     className={cn(
@@ -363,9 +356,7 @@ export function N8nWorkflowsModal({
                 {/* Impact Metrics Grid */}
                 <div>
                   <h5 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {locale === "es"
-                      ? "Métricas de impacto"
-                      : "Impact metrics"}
+                    {t("metricsTitle")}
                   </h5>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {currentWorkflow.metrics.map((metric) => (
@@ -421,13 +412,13 @@ export function N8nWorkflowsModal({
                       <>
                         <Check className="h-3 w-3 text-green" />
                         <span className="text-green">
-                          {locale === "es" ? "Copiado" : "Copied"}
+                          {t("copied")}
                         </span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3 w-3" />
-                        <span>{locale === "es" ? "Copiar" : "Copy"}</span>
+                        <span>{t("copy")}</span>
                       </>
                     )}
                   </Button>
@@ -442,21 +433,10 @@ export function N8nWorkflowsModal({
             {/* Tech Stack Pills at bottom */}
             <div className="mt-4 border-t border-border/60 pt-4 text-left">
               <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
-                {locale === "es"
-                  ? "Tecnologías y Servicios Conectados"
-                  : "Technologies & Connected Services"}
+                {t("techTitle")}
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {[
-                  "n8n (Self-Hosted)",
-                  "JavaScript",
-                  "Gemini API",
-                  "Google Places API",
-                  "Telegram Bot API",
-                  "Google Sheets",
-                  "Hetzner VPS",
-                  "Docker",
-                ].map((tech) => (
+                {n8nTechStack.map((tech) => (
                   <span
                     key={tech}
                     className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"

@@ -24,6 +24,8 @@ import {
   Boxes,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site";
+import { projectDetailModal as COPY } from "@/lib/site/modals";
 import type { Project } from "@/lib/types";
 
 interface ProjectDetailModalProps {
@@ -52,7 +54,8 @@ export function ProjectDetailModal({
   if (!project) return null;
 
   const tech = project.technicalDetails;
-  const isEs = locale === "es";
+  const t = (key: keyof typeof COPY) => COPY[key][locale];
+  const closeLabel = siteConfig.labels.close[locale];
   const displayTitle = (project.modalTitle ?? project.title)[locale];
 
   // Code repository links extraction
@@ -62,29 +65,27 @@ export function ProjectDetailModal({
     if (code.trim()) {
       codeLinks.push({
         href: code.trim(),
-        label: isEs ? "Repositorio GitHub" : "GitHub Repository",
+        label: t("codeRepo"),
       });
     }
   } else if (code) {
     if (code.frontend?.trim()) {
       codeLinks.push({
         href: code.frontend.trim(),
-        label: isEs ? "Código Frontend" : "Frontend Code",
+        label: t("codeFrontend"),
       });
     }
     if (code.backend?.trim()) {
       codeLinks.push({
         href: code.backend.trim(),
-        label: isEs ? "Código Backend" : "Backend Code",
+        label: t("codeBackend"),
       });
     }
   }
 
   const demoLabel = project.demoLabel
     ? project.demoLabel[locale]
-    : isEs
-      ? "Ver sitio"
-      : "Visit Site";
+    : t("visitSite");
 
   const isStoreLink =
     project.demoLabel?.en.toLowerCase().includes("store") ||
@@ -115,7 +116,7 @@ export function ProjectDetailModal({
                 {displayTitle}
               </span>
               <span className="hidden sm:inline-block font-mono text-[11px] text-muted-foreground truncate">
-                · {project.sectionBadge?.[locale] ?? (isEs ? "Detalle Técnico" : "Technical Specs")}
+                · {project.sectionBadge?.[locale] ?? t("sectionFallback")}
               </span>
             </div>
 
@@ -123,7 +124,7 @@ export function ProjectDetailModal({
             <div className="flex items-center gap-3 shrink-0">
               <span className="hidden items-center gap-1.5 rounded-full border border-green/30 bg-green/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-green sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-green animate-pulse" />
-                {project.statusBadge?.[locale] ?? (isEs ? "EN PRODUCCIÓN" : "IN PRODUCTION")}
+                {project.statusBadge?.[locale] ?? t("inProduction")}
               </span>
 
               {/* Red Close Button */}
@@ -131,8 +132,8 @@ export function ProjectDetailModal({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="group relative flex h-4 w-4 items-center justify-center rounded-full bg-red-500/80 transition-all hover:bg-red-400 hover:scale-110 cursor-pointer shadow-[0_0_8px_rgba(239,68,68,0.5)] border border-red-400/40"
-                title={isEs ? "Cerrar" : "Close"}
-                aria-label={isEs ? "Cerrar" : "Close"}
+                title={closeLabel}
+                aria-label={closeLabel}
               >
                 <X className="h-2.5 w-2.5 text-white/90 transition-opacity" />
               </button>
@@ -160,7 +161,7 @@ export function ProjectDetailModal({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-primary">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    {project.sectionBadge?.[locale] ?? (isEs ? "Especificación Técnica" : "Technical Specification")}
+                    {project.sectionBadge?.[locale] ?? t("technicalSpec")}
                   </span>
                 </div>
                 <DialogPrimitive.Title className="font-display text-2xl font-bold tracking-tight text-gradient sm:text-3xl">
@@ -209,7 +210,7 @@ export function ProjectDetailModal({
                       rel="noopener noreferrer"
                     >
                       <Download className="mr-1.5 h-3.5 w-3.5 text-primary" />
-                      {isEs ? "Descargar (ZIP)" : "Download (ZIP)"}
+                      {t("downloadZip")}
                     </a>
                   </Button>
                 )}
@@ -248,11 +249,11 @@ export function ProjectDetailModal({
                 <div className="flex items-center justify-between border-b border-border/60 pb-2">
                   <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary">
                     <Cpu className="h-4 w-4" />
-                    <span className="font-bold">{isEs ? "[ 01 // ARQUITECTURA TÉCNICA ]" : "[ 01 // TECHNICAL ARCHITECTURE ]"}</span>
+                    <span className="font-bold">{t("architectureTitle")}</span>
                   </div>
                   {tech.technicalArchitecture.components && (
                     <span className="font-mono text-[10px] text-muted-foreground">
-                      {tech.technicalArchitecture.components.length} {isEs ? "módulos activos" : "active modules"}
+                      {tech.technicalArchitecture.components.length} {t("activeModules")}
                     </span>
                   )}
                 </div>
@@ -261,7 +262,7 @@ export function ProjectDetailModal({
                 <div className="rounded-xl border border-primary/25 bg-card/60 p-4 sm:p-5 backdrop-blur-sm space-y-2">
                   <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                     <Terminal className="h-3.5 w-3.5" />
-                    <span>{isEs ? "Decisiones de Ingeniería & Patrón de Diseño" : "Engineering Decisions & Architecture Pattern"}</span>
+                    <span>{t("decisionsTitle")}</span>
                   </div>
                   <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">
                     {tech.technicalArchitecture.description[locale]}
@@ -273,7 +274,7 @@ export function ProjectDetailModal({
                   <div className="space-y-2.5 pt-1">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground/80 flex items-center gap-2">
                       <Boxes className="h-3.5 w-3.5 text-primary" />
-                      <span>{isEs ? "Módulos y Componentes Clave" : "Key Modules & Components"}</span>
+                      <span>{t("keyModulesTitle")}</span>
                     </p>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -304,7 +305,7 @@ export function ProjectDetailModal({
                   <div className="space-y-2.5 pt-2">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground/80 flex items-center gap-2">
                       <Zap className="h-3.5 w-3.5 text-accent-teal" />
-                      <span>{isEs ? "Retos de Ingeniería Resueltos" : "Engineering Challenges Solved"}</span>
+                      <span>{t("challengesTitle")}</span>
                     </p>
                     <div className="grid grid-cols-1 gap-2">
                       {tech.technicalArchitecture.challengesSolved.map((item, idx) => (
@@ -327,7 +328,7 @@ export function ProjectDetailModal({
               <section className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-border/60 pb-2 font-mono text-xs uppercase tracking-wider text-primary">
                   <Target className="h-4 w-4" />
-                  <span className="font-bold">{isEs ? "[ 02 // ENFOQUE COMERCIAL & IMPACTO DE NEGOCIO ]" : "[ 02 // COMMERCIAL FOCUS & BUSINESS IMPACT ]"}</span>
+                  <span className="font-bold">{t("commercialTitle")}</span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -335,7 +336,7 @@ export function ProjectDetailModal({
                   <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
                       <AlertTriangle className="h-4 w-4 text-amber-400" />
-                      <span>{isEs ? "Problema de Negocio / Pain Point" : "Business Pain / Problem"}</span>
+                      <span>{t("problemTitle")}</span>
                     </div>
                     <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">
                       {tech.commercialImpact.problem[locale]}
@@ -346,7 +347,7 @@ export function ProjectDetailModal({
                   <div className="rounded-xl border border-primary/35 bg-primary/5 p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                       <Sparkles className="h-4 w-4 text-primary" />
-                      <span>{isEs ? "Solución Técnica Implementada" : "Technical Solution Applied"}</span>
+                      <span>{t("solutionTitle")}</span>
                     </div>
                     <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">
                       {tech.commercialImpact.solution[locale]}
@@ -359,7 +360,7 @@ export function ProjectDetailModal({
                   <div className="rounded-xl border border-green/30 bg-green/5 p-4 sm:p-5 space-y-2">
                     <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-green">
                       <TrendingUp className="h-4 w-4 text-green" />
-                      <span>{isEs ? "Propuesta de Valor & Retorno de Inversión" : "Value Proposition & Return on Investment"}</span>
+                      <span>{t("valueTitle")}</span>
                     </div>
                     <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">
                       {tech.commercialImpact.valueProposition[locale]}
@@ -374,7 +375,7 @@ export function ProjectDetailModal({
               <section className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-border/60 pb-2 font-mono text-xs uppercase tracking-wider text-primary">
                   <Activity className="h-4 w-4" />
-                  <span className="font-bold">{isEs ? "[ 03 // MÉTRICAS CLAVE DE RENDIMIENTO ]" : "[ 03 // KEY PERFORMANCE METRICS ]"}</span>
+                  <span className="font-bold">{t("metricsTitle")}</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -399,7 +400,7 @@ export function ProjectDetailModal({
             <section className="space-y-3">
               <div className="flex items-center gap-2 border-b border-border/60 pb-2 font-mono text-xs uppercase tracking-wider text-primary">
                 <Code2 className="h-4 w-4" />
-                <span className="font-bold">{isEs ? "[ 04 // STACK TECNOLÓGICO ]" : "[ 04 // TECHNOLOGIES & STACK ]"}</span>
+                <span className="font-bold">{t("stackTitle")}</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
