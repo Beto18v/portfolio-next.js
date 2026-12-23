@@ -39,7 +39,7 @@ export function CertificationsContent({
   const verifyLabel =
     locale === "es" ? "Verificar certificado" : "Verify certificate";
   const credentialLabel =
-    locale === "es" ? "Ver credencial" : "View credential";
+    locale === "es" ? "Ver certificado" : "View certificate";
   const certificationsCount = (count: number) =>
     count === 1
       ? locale === "es"

@@ -48,19 +48,28 @@ const CERTS_DIR = path.join(process.cwd(), "public", "certifications");
 const ORDER_FILE = path.join(CERTS_DIR, "order.json");
 const LOGOS_DIR = path.join(CERTS_DIR, "logos");
 
-function readOrder(): string[] {
+type OrderConfig = Record<string, unknown>;
+
+/** Parse order.json once per call; null when missing or invalid. */
+function readOrderConfig(): OrderConfig | null {
   try {
     const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (
-      raw &&
-      Array.isArray(raw.order) &&
-      raw.order.every((name: unknown) => typeof name === "string")
-    ) {
-      return raw.order;
-    }
+    return raw && typeof raw === "object" ? (raw as OrderConfig) : null;
   } catch {
-    // missing or invalid order.json → alphabetical fallback
+    // missing or invalid order.json → callers fall back
+    return null;
   }
+}
+
+function readOrder(raw: OrderConfig | null): string[] {
+  if (
+    raw &&
+    Array.isArray(raw.order) &&
+    raw.order.every((name: unknown) => typeof name === "string")
+  ) {
+    return raw.order;
+  }
+  // missing or invalid order.json → alphabetical fallback
   return [];
 }
 
@@ -68,77 +77,69 @@ function readOrder(): string[] {
  * Badge per certification title (normalized key → badge). Accepts a string
  * shorthand (image path) or an object `{ image, url?, tag?, highlight? }`.
  */
-function readBadges(): Record<string, CertificationBadge> {
-  try {
-    const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (raw && typeof raw.badges === "object" && raw.badges !== null) {
-      const badges: Record<string, CertificationBadge> = {};
-      for (const [title, value] of Object.entries(raw.badges)) {
-        if (typeof value === "string") {
-          badges[normalizeKey(title)] = { image: value };
-        } else if (value && typeof value === "object") {
-          const { image, url, tag, highlight } = value as {
-            image?: unknown;
-            url?: unknown;
-            tag?: unknown;
-            highlight?: unknown;
+function readBadges(
+  raw: OrderConfig | null,
+): Record<string, CertificationBadge> {
+  if (raw && typeof raw.badges === "object" && raw.badges !== null) {
+    const badges: Record<string, CertificationBadge> = {};
+    for (const [title, value] of Object.entries(raw.badges)) {
+      if (typeof value === "string") {
+        badges[normalizeKey(title)] = { image: value };
+      } else if (value && typeof value === "object") {
+        const { image, url, tag, highlight } = value as {
+          image?: unknown;
+          url?: unknown;
+          tag?: unknown;
+          highlight?: unknown;
+        };
+        const img = typeof image === "string" ? image : undefined;
+        const link = typeof url === "string" ? url : undefined;
+        // Accept image-only, url-only (e.g. PDF cert with verification link) or both.
+        if (img || link) {
+          badges[normalizeKey(title)] = {
+            image: img,
+            url: link,
+            tag: typeof tag === "string" ? tag : undefined,
+            highlight: Boolean(highlight),
           };
-          const img = typeof image === "string" ? image : undefined;
-          const link = typeof url === "string" ? url : undefined;
-          // Accept image-only, url-only (e.g. PDF cert with verification link) or both.
-          if (img || link) {
-            badges[normalizeKey(title)] = {
-              image: img,
-              url: link,
-              tag: typeof tag === "string" ? tag : undefined,
-              highlight: Boolean(highlight),
-            };
-          }
         }
       }
-      return badges;
     }
-  } catch {
-    // missing or invalid → no badges
+    return badges;
   }
+  // missing or invalid → no badges
   return {};
 }
 
 /** Per-institution certification order mapping (group name -> ordered title list). */
-function readItemsOrder(): Record<string, string[]> {
-  try {
-    const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (raw && typeof raw.items === "object" && raw.items !== null) {
-      const result: Record<string, string[]> = {};
-      for (const [group, list] of Object.entries(raw.items)) {
-        if (Array.isArray(list)) {
-          result[normalizeKey(group)] = list
-            .filter((item): item is string => typeof item === "string")
-            .map(normalizeKey);
-        }
+function readItemsOrder(
+  raw: OrderConfig | null,
+): Record<string, string[]> {
+  if (raw && typeof raw.items === "object" && raw.items !== null) {
+    const result: Record<string, string[]> = {};
+    for (const [group, list] of Object.entries(raw.items)) {
+      if (Array.isArray(list)) {
+        result[normalizeKey(group)] = list
+          .filter((item): item is string => typeof item === "string")
+          .map(normalizeKey);
       }
-      return result;
     }
-  } catch {
-    // missing or invalid → empty fallback
+    return result;
   }
+  // missing or invalid → empty fallback
   return {};
 }
 
 /** Titles selected for the CV, in display order. Empty → show all. */
-function readCvSelection(): string[] {
-  try {
-    const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (
-      raw &&
-      Array.isArray(raw.cv) &&
-      raw.cv.every((name: unknown) => typeof name === "string")
-    ) {
-      return raw.cv;
-    }
-  } catch {
-    // missing or invalid → fall back to all certifications
+function readCvSelection(raw: OrderConfig | null): string[] {
+  if (
+    raw &&
+    Array.isArray(raw.cv) &&
+    raw.cv.every((name: unknown) => typeof name === "string")
+  ) {
+    return raw.cv;
   }
+  // missing or invalid → fall back to all certifications
   return [];
 }
 
@@ -156,43 +157,41 @@ function normalizeKey(s: string): string {
  * PDF file on disk. Group name → credential definitions in display order
  * (final order is still driven by `items` like every other certification).
  */
-function readExtras(): Record<string, ExtraCredential[]> {
-  try {
-    const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (raw && typeof raw.extras === "object" && raw.extras !== null) {
-      const result: Record<string, ExtraCredential[]> = {};
-      for (const [group, list] of Object.entries(raw.extras)) {
-        if (!Array.isArray(list)) continue;
-        const entries: ExtraCredential[] = [];
-        for (const item of list) {
-          if (!item || typeof item !== "object") continue;
-          const { title, image, url, tag, highlight } = item as {
-            title?: unknown;
-            image?: unknown;
-            url?: unknown;
-            tag?: unknown;
-            highlight?: unknown;
-          };
-          if (typeof title !== "string" || !title.trim()) continue;
-          const link = typeof url === "string" ? url : undefined;
-          // Every extra must be verifiable: URL required, image optional
-          // (falls back to the linked generic Award icon in the UI).
-          if (!link) continue;
-          entries.push({
-            title,
-            image: typeof image === "string" ? image : undefined,
-            url: link,
-            tag: typeof tag === "string" ? tag : undefined,
-            highlight: Boolean(highlight),
-          });
-        }
-        if (entries.length > 0) result[normalizeKey(group)] = entries;
+function readExtras(
+  raw: OrderConfig | null,
+): Record<string, ExtraCredential[]> {
+  if (raw && typeof raw.extras === "object" && raw.extras !== null) {
+    const result: Record<string, ExtraCredential[]> = {};
+    for (const [group, list] of Object.entries(raw.extras)) {
+      if (!Array.isArray(list)) continue;
+      const entries: ExtraCredential[] = [];
+      for (const item of list) {
+        if (!item || typeof item !== "object") continue;
+        const { title, image, url, tag, highlight } = item as {
+          title?: unknown;
+          image?: unknown;
+          url?: unknown;
+          tag?: unknown;
+          highlight?: unknown;
+        };
+        if (typeof title !== "string" || !title.trim()) continue;
+        const link = typeof url === "string" ? url : undefined;
+        // Every extra must be verifiable: URL required, image optional
+        // (falls back to the linked generic Award icon in the UI).
+        if (!link) continue;
+        entries.push({
+          title,
+          image: typeof image === "string" ? image : undefined,
+          url: link,
+          tag: typeof tag === "string" ? tag : undefined,
+          highlight: Boolean(highlight),
+        });
       }
-      return result;
+      if (entries.length > 0) result[normalizeKey(group)] = entries;
     }
-  } catch {
-    // missing or invalid → no extras
+    return result;
   }
+  // missing or invalid → no extras
   return {};
 }
 
@@ -308,7 +307,9 @@ function readCertifications(
   });
 }
 
-export function getCertificationGroups(): CertificationGroup[] {
+function buildCertificationGroups(
+  raw: OrderConfig | null,
+): CertificationGroup[] {
   try {
     const folders = fs
       .readdirSync(CERTS_DIR, { withFileTypes: true })
@@ -320,10 +321,10 @@ export function getCertificationGroups(): CertificationGroup[] {
       )
       .map((entry) => entry.name);
 
-    const order = readOrder();
-    const badges = readBadges();
-    const itemsOrder = readItemsOrder();
-    const extras = readExtras();
+    const order = readOrder(raw);
+    const badges = readBadges(raw);
+    const itemsOrder = readItemsOrder(raw);
+    const extras = readExtras(raw);
     const sortedFolders = [...folders].sort((a, b) => a.localeCompare(b, "es"));
     const ordered = order.filter((name) => folders.includes(name));
     const unlisted = sortedFolders.filter((name) => !ordered.includes(name));
@@ -338,9 +339,16 @@ export function getCertificationGroups(): CertificationGroup[] {
   }
 }
 
+export function getCertificationGroups(): CertificationGroup[] {
+  return buildCertificationGroups(readOrderConfig());
+}
+
 export function getCertifications(): Certification[] {
-  const all = getCertificationGroups().flatMap((group) => group.certifications);
-  const cvSelection = readCvSelection();
+  const raw = readOrderConfig();
+  const all = buildCertificationGroups(raw).flatMap(
+    (group) => group.certifications,
+  );
+  const cvSelection = readCvSelection(raw);
   if (cvSelection.length === 0) return all;
 
   const byKey = new Map(all.map((cert) => [normalizeKey(cert.title), cert]));
