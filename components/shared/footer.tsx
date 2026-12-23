@@ -10,6 +10,10 @@ export function Footer() {
   if (pathname?.startsWith("/demo")) {
     return null;
   }
+  return <FooterContent />;
+}
+
+function FooterContent() {
   const githubLabel = useT(siteConfig.footer.links.github);
   const linkedinLabel = useT(siteConfig.footer.links.linkedin);
   const copyrightText = useT(siteConfig.footer.copyright);

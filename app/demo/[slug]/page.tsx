@@ -5,12 +5,9 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  Calendar,
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Phone,
-  MessageCircle,
   AlertCircle,
   Building2,
 } from "lucide-react";

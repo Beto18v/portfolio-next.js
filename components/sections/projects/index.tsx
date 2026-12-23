@@ -44,7 +44,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { Project, ProjectSectionId } from "@/lib/types";
+import type { Project } from "@/lib/types";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { fadeUp } from "@/lib/motion";

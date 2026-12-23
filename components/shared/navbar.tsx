@@ -17,6 +17,11 @@ export function Navbar() {
   if (pathname?.startsWith("/demo")) {
     return null;
   }
+  return <NavbarContent />;
+}
+
+function NavbarContent() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const lenis = useLenis();
   const progressBarRef = React.useRef<HTMLDivElement>(null);

@@ -3,7 +3,6 @@
 import React, {
   Children,
   cloneElement,
-  forwardRef,
   isValidElement,
   ReactElement,
   ReactNode,
@@ -174,29 +173,30 @@ const CardSwap: React.FC<CardSwapProps> = ({
       : { left: "0%", xPercent: 0, origin: "left center" };
   }, [resolvedAnchor]);
 
-  const opacityForPos = (pos: number) => {
-    if (pos >= maxVisibleCards) return 0;
-    if (pos === 0) return 1;
-    if (pos === 1) return 0.92;
-    if (pos === 2) return 0.85;
-    if (pos === 3) return 0.78;
-    if (pos === 4) return 0.65;
-    return 0;
-  };
+  const opacityForPos = React.useCallback(
+    (pos: number) => {
+      if (pos >= maxVisibleCards) return 0;
+      if (pos === 0) return 1;
+      if (pos === 1) return 0.92;
+      if (pos === 2) return 0.85;
+      if (pos === 3) return 0.78;
+      if (pos === 4) return 0.65;
+      return 0;
+    },
+    [maxVisibleCards],
+  );
 
-  const scaleForPos = (pos: number) => {
-    const clamped = Math.min(pos, maxVisibleCards - 1);
-    if (clamped === 0) return 1;
-    if (clamped === 1) return 0.985;
-    if (clamped === 2) return 0.97;
-    if (clamped === 3) return 0.955;
-    return 0.94;
-  };
-
-  const rotateForPos = (pos: number) => {
-    if (pos === 0) return 0;
-    return 0;
-  };
+  const scaleForPos = React.useCallback(
+    (pos: number) => {
+      const clamped = Math.min(pos, maxVisibleCards - 1);
+      if (clamped === 0) return 1;
+      if (clamped === 1) return 0.985;
+      if (clamped === 2) return 0.97;
+      if (clamped === 3) return 0.955;
+      return 0.94;
+    },
+    [maxVisibleCards],
+  );
 
   const applyOrderNow = () => {
     const total = refs.length;
@@ -216,7 +216,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
       gsap.set(el, {
         opacity: opacityForPos(pos),
         scale: scaleForPos(pos),
-        rotateY: rotateForPos(pos),
+                    rotateY: 0,
       });
     });
   };
@@ -276,7 +276,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
           z: slot.z,
           opacity: opacityForPos(pos),
           scale: scaleForPos(pos),
-          rotateY: rotateForPos(pos),
+                      rotateY: 0,
           skewY: skewAmount,
           duration: controlledDuration,
           ease: controlledEase,
@@ -388,7 +388,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
             z: slot.z,
             opacity: opacityForPos(i),
             scale: scaleForPos(i),
-            rotateY: rotateForPos(i),
+            rotateY: 0,
             duration: config.durMove,
             ease: config.ease,
             pointerEvents: i < maxVisibleCards ? "auto" : "none",
@@ -427,7 +427,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
           z: backSlot.z,
           opacity: opacityForPos(refs.length - 1),
           scale: scaleForPos(refs.length - 1),
-          rotateY: rotateForPos(refs.length - 1),
+          rotateY: 0,
           duration: config.durReturn,
           ease: config.ease,
         },
@@ -476,6 +476,9 @@ const CardSwap: React.FC<CardSwapProps> = ({
     pauseOnHover,
     skewAmount,
     easing,
+    maxVisibleCards,
+    opacityForPos,
+    scaleForPos,
     resolvedAnchor,
     resolvedStackDirection,
     controlledDuration,

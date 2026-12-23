@@ -23,7 +23,6 @@ import {
   Activity,
   Boxes,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import type { Project } from "@/lib/types";
 
