@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { CvContent } from "./cv-content";
 import { getCertifications } from "@/lib/get-certifications";
+import { siteConfig } from "@/lib/site";
+import { defaultRobots, pageMetadata } from "@/lib/site/pages";
+
+const locale = siteConfig.defaultLocale;
 
 export const metadata: Metadata = {
-  title: "CV — Nicolás A. Valenzuela | AI & Full Stack Developer",
-  description:
-    "Professional CV of Nicolás A. Valenzuela — AI Systems Architect & Full Stack Developer. Multi-agent systems, RAG, Next.js, FastAPI, production SaaS.",
-  robots: "index, follow",
+  title: pageMetadata.cv.title[locale],
+  description: pageMetadata.cv.description[locale],
+  robots: defaultRobots,
 };
 
 export default function CvPage() {

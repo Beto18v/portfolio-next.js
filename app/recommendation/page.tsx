@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { RecommendContent } from "./recommend-content";
+import { siteConfig } from "@/lib/site";
+import { defaultRobots, pageMetadata } from "@/lib/site/pages";
+
+const locale = siteConfig.defaultLocale;
 
 export const metadata: Metadata = {
-  title: "Leave a recommendation | Nicolás Valenzuela",
-  description:
-    "Share your experience working with Nicolás Valenzuela. Recommendations are reviewed and published in the testimonials section.",
-  robots: "index, follow",
+  title: pageMetadata.recommendation.title[locale],
+  description: pageMetadata.recommendation.description[locale],
+  robots: defaultRobots,
 };
 
 export default function RecommendPage() {

@@ -9,6 +9,7 @@ import { MobileBottomNav } from "@/components/shared/mobile-bottom-nav";
 import { Footer } from "@/components/shared/footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { siteConfig } from "@/lib/site";
+import { ogImage, siteName, siteUrl } from "@/lib/site/pages";
 import { cn } from "@/lib/utils";
 import { LocaleProvider } from "@/components/shared/locale-provider";
 
@@ -26,20 +27,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nival.is-a.dev"),
+  metadataBase: new URL(siteUrl),
   title: siteConfig.seo.title[siteConfig.defaultLocale],
   description: siteConfig.seo.description[siteConfig.defaultLocale],
   openGraph: {
     title: siteConfig.seo.title[siteConfig.defaultLocale],
     description: siteConfig.seo.description[siteConfig.defaultLocale],
-    url: "https://nival.is-a.dev",
-    siteName: "Nicolas Valenzuela",
+    url: siteUrl,
+    siteName: siteName,
     type: "website",
     images: [
       {
-        url: "/og-image.png",
-        width: 1901,
-        height: 911,
+        ...ogImage,
         alt: siteConfig.seo.title[siteConfig.defaultLocale],
       },
     ],
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.seo.title[siteConfig.defaultLocale],
     description: siteConfig.seo.description[siteConfig.defaultLocale],
-    images: ["/og-image.png"],
+    images: [ogImage.url],
   },
 };
 
