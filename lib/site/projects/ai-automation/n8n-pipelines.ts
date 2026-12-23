@@ -25,7 +25,7 @@ const project: Project = {
     en: "n8n automation workflow nodes diagram",
   },
   tags: [
-    "n8n (Self-Hosted)",
+    "n8n",
     "JavaScript",
     "Gemini API",
     "Google Places API",

@@ -8,7 +8,8 @@ Este documento establece las reglas operativas, de arquitectura y de gestión de
 
 1. **Prohibición Total de Git Commit / Push Autónomo:**
    * **NUNCA** ejecutar `git commit` ni `git push` de manera autónoma, desatendida o automática.
-   * Siempre se debe solicitar y recibir autorización explícita del usuario antes de registrar o enviar cualquier cambio en el historial de Git.
+   * **Solo** se hace `git commit` o `git push` cuando el usuario lo autoriza explícitamente. Si no hay autorización, los cambios quedan sin commitear y se le avisa.
+   * La autorización para commitear no incluye el push: el push requiere su propia autorización explícita.
 
 2. **Commits solo tras Implementaciones Significativas y Probadas:**
    * No realizar commits por cambios triviales, parciales o en progreso.
@@ -61,6 +62,12 @@ Antes de dar por finalizada cualquier modificación en el código o responder al
    npm run build
    ```
    *Verificar que la compilación (Turbopack) genere todas las páginas estáticas (SSG/SSR) con código de salida 0.*
+
+3. **Chequeo de Linter:**
+   ```bash
+   npm run lint
+   ```
+   *Cero errores de linter permitidos. Se corre al finalizar cada implementación, antes de reportar o proponer un commit.*
 
 ---
 
