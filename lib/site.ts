@@ -9,8 +9,8 @@ export const siteConfig: SiteConfig = {
       en: "Nicolas Valenzuela | AI Engineer & Full Stack Developer",
     },
     description: {
-      es: "Portfolio profesional enfocado en AI Engineering, agentes inteligentes, aplicaciones con LLMs, automatización y desarrollo full stack moderno.",
-      en: "Professional portfolio focused on AI Engineering, intelligent agents, LLM-powered applications, automation and modern full stack development.",
+      es: "Asistentes de IA, aplicaciones web, SaaS y automatizaciones que resuelven problemas reales y ahorran tiempo.",
+      en: "AI assistants, web apps, SaaS, and automations that solve real problems and save time.",
     },
   },
   profile: {
@@ -24,8 +24,8 @@ export const siteConfig: SiteConfig = {
       en: "AI & Full-Stack Software Engineer",
     },
     tagline: {
-      es: "Construyo agentes de IA, sistemas RAG, plataformas web, SaaS y automatizaciones listas para producción. Soluciones prácticas y escalables para proyectos, equipos y negocios que quieren resolver procesos reales y ahorrar tiempo.",
-      en: "I build production-ready AI agents, RAG systems, web platforms, SaaS products, and automations. Practical, scalable solutions for projects, teams, and businesses looking to solve real workflows and save time.",
+      es: "Diseño y construyo asistentes de IA, aplicaciones web, SaaS y automatizaciones. Resuelvo problemas reales con soluciones prácticas que ahorran tiempo, dinero y reducen trabajo manual.",
+      en: "I design and build AI assistants, web apps, SaaS, and automations. I solve real problems with practical solutions that save time, money, and reduce manual work.",
     },
     location: {
       es: "Colombia",
@@ -42,18 +42,18 @@ export const siteConfig: SiteConfig = {
       en: "Nicolas Valenzuela",
     },
     subtitle: {
-      es: "Construyo agentes de IA, sistemas RAG, plataformas web, SaaS y automatizaciones listas para producción. Soluciones prácticas y escalables para proyectos, equipos y negocios que quieren resolver procesos reales y ahorrar tiempo.",
-      en: "I build production-ready AI agents, RAG systems, web platforms, SaaS products, and automations. Practical, scalable solutions for projects, teams, and businesses looking to solve real workflows and save time.",
+      es: "Diseño y construyo asistentes de IA, aplicaciones web, SaaS y automatizaciones. Resuelvo problemas reales con soluciones prácticas que ahorran tiempo, dinero y reducen trabajo manual.",
+      en: "I design and build AI assistants, web apps, SaaS, and automations. I solve real problems with practical solutions that save time, money, and reduce manual work.",
     },
     badge: {
       es: "IA, Web, SaaS & Automatización",
       en: "AI, Web, SaaS & Automation",
     },
     proof: [
-      { es: "Agentes de IA", en: "AI Agents" },
-      { es: "RAG & LLMs", en: "RAG & LLMs" },
-      { es: "Full Stack", en: "Full Stack" },
-      { es: "Automatización", en: "Automation" },
+      { es: "Asistentes de IA", en: "AI Assistants" },
+      { es: "Aplicaciones web y SaaS", en: "Web Apps & SaaS" },
+      { es: "Automatización de procesos", en: "Process Automation" },
+      { es: "Integración con tus herramientas", en: "Tool Integrations" },
     ],
     primaryCTA: {
       label: {
@@ -188,14 +188,14 @@ export const siteConfig: SiteConfig = {
       en: "AI Engineering",
     },
     description: {
-      es: "Desarrollo soluciones inteligentes para empresas utilizando LLMs, automatización, APIs y arquitecturas modernas.",
-      en: "Building intelligent business solutions using LLMs, automation, APIs and modern architectures.",
+      es: "Desarrollo soluciones con IA, automatización e integraciones.",
+      en: "I build solutions with AI, automation, and integrations.",
     },
     skills: [
       "AI Agents",
-      "LLM Integration",
+      "AI Integration",
       "Prompt Engineering",
-      "RAG",
+      "Knowledge Assistants",
       "MCP",
       "Tool Calling",
       "Function Calling",
@@ -348,8 +348,8 @@ export const siteConfig: SiteConfig = {
     {
       id: "ai-llm",
       title: {
-        es: "AI & LLM",
-        en: "AI & LLM",
+        es: "AI Engineering",
+        en: "AI Engineering",
       },
       skills: [
         {
@@ -614,10 +614,28 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "< 150ms", label: { es: "Latencia Búsqueda Vectorial", en: "Vector Search Latency" } },
-          { value: "80%+", label: { es: "Ahorro Tiempo Screening", en: "Screening Time Saved" } },
-          { value: "98", label: { es: "Tests Automatizados", en: "Automated Tests" } },
-          { value: "1024", label: { es: "Dimensiones Cohere v3", en: "Cohere v3 Dimensions" } },
+          {
+            value: "< 150ms",
+            label: {
+              es: "Latencia Búsqueda Vectorial",
+              en: "Vector Search Latency",
+            },
+          },
+          {
+            value: "80%+",
+            label: {
+              es: "Ahorro Tiempo Screening",
+              en: "Screening Time Saved",
+            },
+          },
+          {
+            value: "98",
+            label: { es: "Tests Automatizados", en: "Automated Tests" },
+          },
+          {
+            value: "1024",
+            label: { es: "Dimensiones Cohere v3", en: "Cohere v3 Dimensions" },
+          },
         ],
       },
     },
@@ -678,8 +696,8 @@ export const siteConfig: SiteConfig = {
             en: "Retail and service businesses lose up to 50% of sales opportunities due to delayed WhatsApp and digital channel responses outside business hours.",
           },
           solution: {
-            es: "Agentes autónomos multi-canal que atienden consultas de catálogo, resuelven dudas frecuentes con RAG, capturan datos de contacto y califican prospectos en tiempo real para entrega al equipo comercial.",
-            en: "Multi-channel autonomous agents handling catalog queries, answering FAQs via RAG, capturing contact info, and qualifying leads in real time for human sales follow-up.",
+            es: "Agentes autónomos multi-canal que atienden consultas de catálogo, resuelven dudas frecuentes con la información del negocio, capturan datos de contacto y califican prospectos en tiempo real para entrega al equipo comercial.",
+            en: "Multi-channel autonomous agents handling catalog queries, answering FAQs from the business knowledge base, capturing contact info, and qualifying leads in real time for human sales follow-up.",
           },
           valueProposition: {
             es: "Atención comercial continua los 365 días del año con cero tiempo de espera para el usuario final, configuración guiada en minutos (Wizard) y aislamiento de datos por negocio.",
@@ -733,10 +751,25 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "24/7", label: { es: "Disponibilidad Activa", en: "Active Availability" } },
-          { value: "613", label: { es: "Tests Automatizados", en: "Automated Tests" } },
-          { value: "< 2s", label: { es: "Tiempo de Respuesta", en: "Average Response Time" } },
-          { value: "100%", label: { es: "Aislamiento Multi-Tenant", en: "Multi-Tenant Isolation" } },
+          {
+            value: "24/7",
+            label: { es: "Disponibilidad Activa", en: "Active Availability" },
+          },
+          {
+            value: "613",
+            label: { es: "Tests Automatizados", en: "Automated Tests" },
+          },
+          {
+            value: "< 2s",
+            label: { es: "Tiempo de Respuesta", en: "Average Response Time" },
+          },
+          {
+            value: "100%",
+            label: {
+              es: "Aislamiento Multi-Tenant",
+              en: "Multi-Tenant Isolation",
+            },
+          },
         ],
       },
     },
@@ -884,8 +917,14 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "< 100ms", label: { es: "Latencia de Consulta", en: "Query Latency" } },
-          { value: "100%", label: { es: "Aislamiento por RLS", en: "Row Level Security" } },
+          {
+            value: "< 100ms",
+            label: { es: "Latencia de Consulta", en: "Query Latency" },
+          },
+          {
+            value: "100%",
+            label: { es: "Aislamiento por RLS", en: "Row Level Security" },
+          },
         ],
       },
     },
@@ -992,10 +1031,25 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "7", label: { es: "Categorías de Catálogo", en: "Catalog Categories" } },
-          { value: "3", label: { es: "Presentaciones por Producto", en: "Prices per Presentation" } },
-          { value: "100%", label: { es: "Operación Sin Conexión", en: "Offline Operation" } },
-          { value: "0", label: { es: "Servidores Propios", en: "Custom Backend Servers" } },
+          {
+            value: "7",
+            label: { es: "Categorías de Catálogo", en: "Catalog Categories" },
+          },
+          {
+            value: "3",
+            label: {
+              es: "Presentaciones por Producto",
+              en: "Prices per Presentation",
+            },
+          },
+          {
+            value: "100%",
+            label: { es: "Operación Sin Conexión", en: "Offline Operation" },
+          },
+          {
+            value: "0",
+            label: { es: "Servidores Propios", en: "Custom Backend Servers" },
+          },
         ],
       },
     },
@@ -1107,10 +1161,22 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "15", label: { es: "Plantillas Legales", en: "Legal Templates" } },
-          { value: "$0", label: { es: "Costo de Servidores", en: "Server Running Cost" } },
-          { value: "100%", label: { es: "Operación Offline", en: "Offline Operation" } },
-          { value: "0 ms", label: { es: "Fuga de Datos a Nube", en: "Cloud Data Leak" } },
+          {
+            value: "15",
+            label: { es: "Plantillas Legales", en: "Legal Templates" },
+          },
+          {
+            value: "$0",
+            label: { es: "Costo de Servidores", en: "Server Running Cost" },
+          },
+          {
+            value: "100%",
+            label: { es: "Operación Offline", en: "Offline Operation" },
+          },
+          {
+            value: "0 ms",
+            label: { es: "Fuga de Datos a Nube", en: "Cloud Data Leak" },
+          },
         ],
       },
     },
@@ -1131,8 +1197,8 @@ export const siteConfig: SiteConfig = {
         en: "AI Engineer Laboratory",
       },
       description: {
-        es: "Plataforma interactiva de ingeniería de IA de cero a producción. Ejecuta simulaciones en tiempo real a 60fps en el navegador para entender desde tokenización y atención de Transformers hasta RAG híbrido, agentes y guardrails sin API keys.",
-        en: "Interactive zero-to-production AI engineering platform. Runs real-time 60fps browser simulations to master everything from tokenization and Transformer attention to hybrid RAG, agent loops, and guardrails with zero API keys.",
+        es: "Plataforma interactiva de ingeniería de IA de cero a producción. Ejecuta simulaciones en tiempo real a 60fps en el navegador para entender desde tokenización y atención de Transformers hasta asistentes con búsqueda híbrida, agentes y guardrails sin API keys.",
+        en: "Interactive zero-to-production AI engineering platform. Runs real-time 60fps browser simulations to master everything from tokenization and Transformer attention to hybrid search assistants, agent loops, and guardrails with zero API keys.",
       },
       image: "/projects/laboratory.png",
       imageAlt: {
@@ -1211,10 +1277,28 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "7", label: { es: "Laboratorios Interactivos", en: "Live Interactive Labs" } },
-          { value: "60 fps", label: { es: "Simulación Client-Side", en: "Client-Side Simulation" } },
-          { value: "$0", label: { es: "Costo de API Keys", en: "External API Key Cost" } },
-          { value: "100%", label: { es: "Ejecución en Navegador", en: "In-Browser Execution" } },
+          {
+            value: "7",
+            label: {
+              es: "Laboratorios Interactivos",
+              en: "Live Interactive Labs",
+            },
+          },
+          {
+            value: "60 fps",
+            label: {
+              es: "Simulación Client-Side",
+              en: "Client-Side Simulation",
+            },
+          },
+          {
+            value: "$0",
+            label: { es: "Costo de API Keys", en: "External API Key Cost" },
+          },
+          {
+            value: "100%",
+            label: { es: "Ejecución en Navegador", en: "In-Browser Execution" },
+          },
         ],
       },
     },
@@ -1315,10 +1399,34 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "3D / 60fps", label: { es: "Escena React Three Fiber", en: "React Three Fiber Scene" } },
-          { value: "4", label: { es: "Vectores de Caos y Defensas", en: "Chaos & Defense Vectors" } },
-          { value: "React.lazy", label: { es: "Carga Modular de Labs", en: "Modular Lab Lazy Loading" } },
-          { value: "100%", label: { es: "Simulación en Navegador", en: "In-Browser Simulation" } },
+          {
+            value: "3D / 60fps",
+            label: {
+              es: "Escena React Three Fiber",
+              en: "React Three Fiber Scene",
+            },
+          },
+          {
+            value: "4",
+            label: {
+              es: "Vectores de Caos y Defensas",
+              en: "Chaos & Defense Vectors",
+            },
+          },
+          {
+            value: "React.lazy",
+            label: {
+              es: "Carga Modular de Labs",
+              en: "Modular Lab Lazy Loading",
+            },
+          },
+          {
+            value: "100%",
+            label: {
+              es: "Simulación en Navegador",
+              en: "In-Browser Simulation",
+            },
+          },
         ],
       },
     },
@@ -1421,8 +1529,17 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "< 10ms", label: { es: "Latencia de Respuesta", en: "Audio Response Latency" } },
-          { value: "100%", label: { es: "Soporte MIDI Plug & Play", en: "MIDI Plug & Play" } },
+          {
+            value: "< 10ms",
+            label: {
+              es: "Latencia de Respuesta",
+              en: "Audio Response Latency",
+            },
+          },
+          {
+            value: "100%",
+            label: { es: "Soporte MIDI Plug & Play", en: "MIDI Plug & Play" },
+          },
         ],
       },
     },
@@ -1463,7 +1580,8 @@ export const siteConfig: SiteConfig = {
       links: {
         code: "https://github.com/Beto18v/browser-extensions",
         demo: "https://chromewebstore.google.com/detail/mdndikinaclijfhdifieggphelpfehaa",
-        download: "https://github.com/Beto18v/browser-extensions/releases/download/shade%401.0.0/shade-1.0.0-chrome.zip",
+        download:
+          "https://github.com/Beto18v/browser-extensions/releases/download/shade%401.0.0/shade-1.0.0-chrome.zip",
       },
       demoLabel: {
         es: "Chrome Web Store",
@@ -1524,10 +1642,31 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "0 ms", label: { es: "Latencia / Telemetría", en: "Network Lag / Telemetry" } },
-          { value: "3", label: { es: "Suites Workspace (Docs, Sheets, Slides)", en: "Workspace Suites (Docs, Sheets, Slides)" } },
-          { value: "4", label: { es: "Preajustes Ópticos Calibrados", en: "Calibrated Optical Presets" } },
-          { value: "100%", label: { es: "Privacidad Local", en: "Local Browser Privacy" } },
+          {
+            value: "0 ms",
+            label: {
+              es: "Latencia / Telemetría",
+              en: "Network Lag / Telemetry",
+            },
+          },
+          {
+            value: "3",
+            label: {
+              es: "Suites Workspace (Docs, Sheets, Slides)",
+              en: "Workspace Suites (Docs, Sheets, Slides)",
+            },
+          },
+          {
+            value: "4",
+            label: {
+              es: "Preajustes Ópticos Calibrados",
+              en: "Calibrated Optical Presets",
+            },
+          },
+          {
+            value: "100%",
+            label: { es: "Privacidad Local", en: "Local Browser Privacy" },
+          },
         ],
       },
     },
@@ -1569,7 +1708,8 @@ export const siteConfig: SiteConfig = {
       links: {
         code: "https://github.com/Beto18v/browser-extensions",
         demo: "https://chromewebstore.google.com/detail/mkelbgdminhkgimpmpncoonkopdhjboh",
-        download: "https://github.com/Beto18v/browser-extensions/releases/download/amplifier%401.0.0/amplifier-1.0.0-chrome.zip",
+        download:
+          "https://github.com/Beto18v/browser-extensions/releases/download/amplifier%401.0.0/amplifier-1.0.0-chrome.zip",
       },
       demoLabel: {
         es: "Chrome Web Store",
@@ -1630,10 +1770,28 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "600%", label: { es: "Ganancia Máxima Limpia", en: "Max Clean Gain" } },
-          { value: "5 ms", label: { es: "Rampa de Transición Suave", en: "Smooth Transition Ramp" } },
-          { value: "0 ms", label: { es: "Latencia / Telemetría", en: "Network Lag / Telemetry" } },
-          { value: "100%", label: { es: "Operación Local-First", en: "Local-First Operation" } },
+          {
+            value: "600%",
+            label: { es: "Ganancia Máxima Limpia", en: "Max Clean Gain" },
+          },
+          {
+            value: "5 ms",
+            label: {
+              es: "Rampa de Transición Suave",
+              en: "Smooth Transition Ramp",
+            },
+          },
+          {
+            value: "0 ms",
+            label: {
+              es: "Latencia / Telemetría",
+              en: "Network Lag / Telemetry",
+            },
+          },
+          {
+            value: "100%",
+            label: { es: "Operación Local-First", en: "Local-First Operation" },
+          },
         ],
       },
     },
@@ -1735,10 +1893,28 @@ export const siteConfig: SiteConfig = {
           ],
         },
         metrics: [
-          { value: "< 5s", label: { es: "Tiempo Búsqueda y Copia", en: "Search & Copy Time" } },
-          { value: "22", label: { es: "Tests Unitarios (Vitest)", en: "Unit Tests (Vitest)" } },
-          { value: "0 ms", label: { es: "Latencia / Telemetría", en: "Network Lag / Telemetry" } },
-          { value: "100%", label: { es: "Privacidad Local", en: "Local Browser Privacy" } },
+          {
+            value: "< 5s",
+            label: { es: "Tiempo Búsqueda y Copia", en: "Search & Copy Time" },
+          },
+          {
+            value: "22",
+            label: {
+              es: "Tests Unitarios (Vitest)",
+              en: "Unit Tests (Vitest)",
+            },
+          },
+          {
+            value: "0 ms",
+            label: {
+              es: "Latencia / Telemetría",
+              en: "Network Lag / Telemetry",
+            },
+          },
+          {
+            value: "100%",
+            label: { es: "Privacidad Local", en: "Local Browser Privacy" },
+          },
         ],
       },
     },
@@ -1882,7 +2058,6 @@ export const siteConfig: SiteConfig = {
       source: "linkedin",
       verifiedUrl: "https://www.linkedin.com/in/jhon-alexis-mendoza/",
     },
-
   ],
   contact: {
     email: "nicolasalbertov18@gmail.com",

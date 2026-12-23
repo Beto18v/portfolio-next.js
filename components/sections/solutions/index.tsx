@@ -18,32 +18,45 @@ interface Service {
 
 const SERVICES: Service[] = [
   {
-    id: "ai-rag",
+    id: "ai-assistants",
     Icon: Bot,
-    title: { es: "Agentes de IA & Sistemas RAG", en: "AI Agents & RAG Systems" },
+    title: { es: "Asistentes y agentes de IA", en: "AI Assistants & Agents" },
     description: {
-      es: "Asistentes conectados a tus documentos, bases de conocimiento o canales (WhatsApp y web) para responder con contexto y resolver tareas repetitivas.",
-      en: "Assistants connected to your documents, knowledge bases, or channels (WhatsApp and web) to respond with context and handle repetitive tasks.",
+      es: "Asistentes que responden con tu información y atienden consultas en WhatsApp, web o donde las necesites. Resuelven dudas repetitivas y ahorran tiempo, dinero y trabajo manual.",
+      en: "Assistants that answer with your own information and respond on WhatsApp, web, or wherever you need them. They handle repetitive questions and save time, money, and reduce manual work.",
     },
-    stack: ["LangGraph", "RAG", "Vector Stores", "Embeddings", "LLMs", "LangChain"],
+    stack: ["LangGraph", "LangChain", "OpenAI", "APIs", "Web"],
   },
   {
     id: "web-saas",
     Icon: Globe,
-    title: { es: "SaaS, Backends e Interfaces", en: "SaaS, Backends & Interfaces" },
-    description: {
-      es: "Aplicaciones SaaS, APIs REST, backends escalables y despliegues en la nube desde el MVP hasta producción, con autenticación, base de datos y pagos integrados.",
-      en: "SaaS products, REST APIs, scalable backends, and cloud deployments from MVP to production, with authentication, database, and payments included.",
+    title: {
+      es: "SaaS, Backends e Interfaces",
+      en: "SaaS, Backends & Interfaces",
     },
-    stack: ["FastAPI", "Next.js", "React", "PostgreSQL", "AWS", "Azure", "Vercel", "Docker", "Supabase"],
+    description: {
+      es: "Aplicaciones web y productos SaaS desde la idea hasta producción: cuentas de usuario, base de datos, pagos y despliegue en la nube.",
+      en: "Web apps and SaaS products from idea to production: user accounts, database, payments, and cloud deployment.",
+    },
+    stack: [
+      "FastAPI",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "AWS",
+      "Azure",
+      "Vercel",
+      "Docker",
+      "Supabase",
+    ],
   },
   {
     id: "automation",
     Icon: Zap,
     title: { es: "Automatización de Procesos", en: "Process Automation" },
     description: {
-      es: "Flujos automatizados para conectar herramientas, procesar información y eliminar trabajo manual repetitivo.",
-      en: "Automated workflows to connect tools, process information, and eliminate repetitive manual work.",
+      es: "Flujos que conectan tus herramientas y hacen solas las tareas repetitivas. Menos trabajo manual y menos errores.",
+      en: "Workflows that connect your tools and handle repetitive tasks on their own. Less manual work and fewer errors.",
     },
     stack: ["n8n", "Python", "APIs", "Webhooks", "Scripts"],
   },
@@ -54,7 +67,8 @@ export function Solutions() {
   const shouldReduceMotion = useReducedMotion();
   const sectionBadge = useT(siteConfig.sections.solutions.badge);
   const sectionTitle = useT(siteConfig.sections.solutions.title);
-  const sectionSubtitle = siteConfig.sections.solutions.subtitle?.[locale] ?? "";
+  const sectionSubtitle =
+    siteConfig.sections.solutions.subtitle?.[locale] ?? "";
 
   return (
     <section
@@ -77,9 +91,7 @@ export function Solutions() {
             {sectionTitle}
           </h2>
           {sectionSubtitle ? (
-            <p className="max-w-2xl text-muted-foreground">
-              {sectionSubtitle}
-            </p>
+            <p className="max-w-2xl text-muted-foreground">{sectionSubtitle}</p>
           ) : null}
         </motion.div>
 
