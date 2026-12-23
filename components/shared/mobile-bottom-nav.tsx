@@ -24,7 +24,6 @@ export function MobileBottomNav() {
   const mobileNavigationLabel = useT(siteConfig.labels.mobileNavigation);
 
   if (
-    pathname?.startsWith("/demo") ||
     pathname === "/cv" ||
     pathname === "/certifications" ||
     pathname === "/recommendation"

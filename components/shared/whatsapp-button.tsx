@@ -7,13 +7,6 @@ import { useT } from "./locale-provider";
 
 export function WhatsAppButton() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/demo")) {
-    return null;
-  }
-  return <WhatsAppButtonContent pathname={pathname} />;
-}
-
-function WhatsAppButtonContent({ pathname }: { pathname: string | null }) {
   const isSpecialPage =
     pathname === "/cv" ||
     pathname === "/certifications" ||
