@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale } from "@/components/shared/locale-provider";
+import { useLocale, useT } from "@/components/shared/locale-provider";
+import { siteConfig } from "@/lib/site";
 import { getCvData } from "@/lib/cv-data";
 import type { Certification } from "@/lib/get-certifications";
 import type { Locale } from "@/lib/types";
@@ -16,6 +17,7 @@ export function CvContent({
   const { locale } = useLocale();
   const data = getCvData(locale as Locale);
   const labels = data.labels;
+  const goBackLabel = useT(siteConfig.labels.goBack);
   const router = useRouter();
 
   const handlePrint = () => window.print();
@@ -207,7 +209,7 @@ export function CvContent({
           size="icon"
           onClick={goBack}
           className="h-10 w-10 rounded-full shadow-lg shadow-slate-400/20"
-          aria-label={locale === "es" ? "Volver atrás" : "Go back"}
+          aria-label={goBackLabel}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>

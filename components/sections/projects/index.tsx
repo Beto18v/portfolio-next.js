@@ -64,22 +64,22 @@ interface TabConfig {
 const FILTER_TABS: TabConfig[] = [
   {
     id: "ai-automation",
-    label: { es: "IA & Automatización", en: "AI & Automation" },
+    label: siteConfig.labels.filterAiAutomation,
     icon: Bot,
   },
   {
     id: "web-saas",
-    label: { es: "Web & SaaS", en: "Web & SaaS" },
+    label: siteConfig.labels.filterWebSaas,
     icon: Globe,
   },
   {
     id: "extensions-tools",
-    label: { es: "Extensiones & Tools", en: "Extensions & Tools" },
+    label: siteConfig.labels.filterExtensionsTools,
     icon: Blocks,
   },
   {
     id: "all",
-    label: { es: "Todos", en: "All" },
+    label: siteConfig.labels.filterAll,
     icon: Layers,
   },
 ];
@@ -92,6 +92,7 @@ export function Projects() {
   const inProductionLabel = useT(siteConfig.labels.inProduction);
   const prevLabel = useT(siteConfig.labels.prevProject);
   const nextLabel = useT(siteConfig.labels.nextProject);
+  const activeLabel = useT(siteConfig.labels.active);
   const shouldReduceMotion = useReducedMotion();
 
   const [activeFilter, setActiveFilter] =
@@ -437,7 +438,7 @@ export function Projects() {
                           {activeProject.statusBadge?.[locale] ??
                             (activeProject.isProduction
                               ? inProductionLabel
-                              : "ACTIVO")}
+                              : activeLabel)}
                         </span>
                       </div>
                       {/* Card body */}
@@ -497,6 +498,8 @@ function ProjectInfo({
   const { locale } = useLocale();
   const liveDemoLabel = useT(siteConfig.labels.liveDemo);
   const technologiesLabel = useT(siteConfig.labels.technologies);
+  const viewWorkflowsLabel = useT(siteConfig.labels.viewWorkflows);
+  const viewDetailLabel = useT(siteConfig.labels.viewDetail);
   const demoLabel = project.demoLabel
     ? project.demoLabel[locale]
     : liveDemoLabel;
@@ -557,7 +560,7 @@ function ProjectInfo({
             onClick={onOpenWorkflows}
           >
             <Workflow className="mr-1.5 h-3.5 w-3.5" />
-            {locale === "es" ? "Ver flujos" : "View workflows"}
+            {viewWorkflowsLabel}
           </Button>
         ) : null}
 
@@ -588,7 +591,7 @@ function ProjectInfo({
             onClick={() => onOpenDetail?.(project)}
           >
             <FileText className="mr-1.5 h-3.5 w-3.5 text-primary" />
-            {locale === "es" ? "Ver detalle" : "View details"}
+            {viewDetailLabel}
           </Button>
         ) : null}
       </div>

@@ -9,6 +9,7 @@ import { SkillIcon } from "@/components/sections/skills/components/skill-icons";
 import type { SkillCategory, Skill } from "@/lib/types";
 
 function SkillCard({ skill }: { skill: Skill }) {
+  const skillDocsLabel = useT(siteConfig.labels.skillDocs);
   const sharedClasses =
     "group flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-accent-teal/20 bg-card/40 px-1 py-1.5 transition-[translate,border-color,background-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-accent-teal/40 hover:bg-card/80 hover:shadow-[0_0_20px_color-mix(in_oklch,var(--accent-teal)_20%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -38,7 +39,7 @@ function SkillCard({ skill }: { skill: Skill }) {
         target="_blank"
         rel="noopener noreferrer"
         className={sharedClasses}
-        aria-label={`${skill.name} documentation`}
+        aria-label={`${skillDocsLabel} ${skill.name}`}
       >
         {content}
       </a>

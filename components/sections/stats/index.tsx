@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import SectionDivider from "@/components/shared/section-divider";
-import { useLocale } from "@/components/shared/locale-provider";
+import { useLocale, useT } from "@/components/shared/locale-provider";
 import { ActivityTicker } from "@/components/shared/activity-ticker";
 import { SkillsModal } from "@/components/sections/skills/skills-modal";
 
@@ -84,6 +84,7 @@ export function Stats() {
   const { locale } = useLocale();
   const sectionBadge = siteConfig.sections.stats.badge[locale];
   const sectionTitle = siteConfig.sections.stats.title[locale];
+  const viewTechnologies = useT(siteConfig.labels.viewTechnologies);
   const [now, setNow] = useState<number | null>(null);
   const [skillsOpen, setSkillsOpen] = useState(false);
 
@@ -168,7 +169,7 @@ export function Stats() {
                 >
                   {cardContent}
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                    {locale === "es" ? "Ver tecnologías" : "View technologies"}
+                    {viewTechnologies}
                     <ArrowUpRight
                       aria-hidden="true"
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

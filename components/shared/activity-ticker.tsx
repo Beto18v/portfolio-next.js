@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
-import { useLocale } from "@/components/shared/locale-provider";
+import { siteConfig } from "@/lib/site";
+import { useLocale, useT } from "@/components/shared/locale-provider";
 import type { Locale } from "@/lib/types";
 
 interface TickerEvent {
@@ -70,10 +71,7 @@ function TickerStrip({ locale }: { locale: Locale }) {
             <span className="text-text-dim">{event.action[locale]}</span>
             <span className="font-mono text-green">{event.result}</span>
           </span>
-          <span
-            aria-hidden="true"
-            className="h-3.5 w-px shrink-0 bg-line"
-          />
+          <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-line" />
         </span>
       ))}
     </div>
@@ -82,7 +80,7 @@ function TickerStrip({ locale }: { locale: Locale }) {
 
 export function ActivityTicker() {
   const { locale } = useLocale();
-  const label = locale === "es" ? "Actividad en vivo" : "Live activity";
+  const label = useT(siteConfig.labels.liveActivity);
   const trackRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -118,7 +116,7 @@ export function ActivityTicker() {
   }, [shouldReduceMotion]);
 
   return (
-    <div className="relative z-[2]">
+    <div className="relative z-2">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 pt-5 md:px-6">
         <span
           className="h-1.5 w-1.5 shrink-0 rounded-full bg-green"

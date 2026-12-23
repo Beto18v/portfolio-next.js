@@ -7,7 +7,7 @@ import { FolderKanban, Lightbulb, MessageSquareQuote, Mail } from "lucide-react"
 import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { contentTop } from "@/lib/scroll";
-import { useLocale } from "./locale-provider";
+import { useLocale, useT } from "./locale-provider";
 import { useLenis } from "./lenis-provider";
 
 const items: { id: string; icon: LucideIcon; label: { es: string; en: string } }[] = [
@@ -21,6 +21,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const lenis = useLenis();
   const { locale } = useLocale();
+  const mobileNavigationLabel = useT(siteConfig.labels.mobileNavigation);
 
   if (
     pathname?.startsWith("/demo") ||
@@ -42,7 +43,7 @@ export function MobileBottomNav() {
   return (
     <>
       <nav
-        aria-label="Mobile navigation"
+        aria-label={mobileNavigationLabel}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <div className="grid grid-cols-4">

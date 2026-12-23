@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Cpu, X } from "lucide-react";
 import { siteConfig } from "@/lib/site";
-import { useLocale } from "@/components/shared/locale-provider";
+import { useLocale, useT } from "@/components/shared/locale-provider";
 import { useLenis } from "@/components/shared/lenis-provider";
 import { SkillsContent } from "@/components/sections/skills/skills-content";
 
@@ -16,7 +16,7 @@ interface SkillsModalProps {
 export function SkillsModal({ open, onOpenChange }: SkillsModalProps) {
   const { locale } = useLocale();
   const lenis = useLenis();
-  const isEs = locale === "es";
+  const closeLabel = useT(siteConfig.labels.close);
   const badge = siteConfig.sections.skills.badge[locale];
   const title = siteConfig.sections.skills.title[locale];
   const subtitle = siteConfig.sections.skills.subtitle?.[locale] ?? "";
@@ -53,8 +53,8 @@ export function SkillsModal({ open, onOpenChange }: SkillsModalProps) {
               type="button"
               onClick={() => onOpenChange(false)}
               className="group relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-red-400/40 bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)] transition-all hover:scale-110 hover:bg-red-400"
-              title={isEs ? "Cerrar" : "Close"}
-              aria-label={isEs ? "Cerrar" : "Close"}
+              title={closeLabel}
+              aria-label={closeLabel}
             >
               <X className="h-2.5 w-2.5 text-white/90" />
             </button>

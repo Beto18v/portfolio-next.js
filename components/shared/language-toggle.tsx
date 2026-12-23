@@ -2,15 +2,15 @@
 
 import { Button } from "@/components/ui/button";
 import { Locale } from "@/lib/types";
-import { useLocale } from "./locale-provider";
+import { siteConfig } from "@/lib/site";
+import { useLocale, useT } from "./locale-provider";
 import { FlagIcon } from "./flag-icon";
 
 export function LanguageToggle() {
   const { locale, setLocale } = useLocale();
 
   const nextLocale = locale === "es" ? "en" : "es";
-  const ariaLabel =
-    locale === "es" ? "Cambiar a inglés" : "Switch to Spanish";
+  const ariaLabel = useT(siteConfig.labels.switchLanguage);
 
   return (
     <Button

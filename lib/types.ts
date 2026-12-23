@@ -210,6 +210,29 @@ export interface Labels {
   otherProjects: LocalizedText;
   prevProject: LocalizedText;
   nextProject: LocalizedText;
+  goBack: LocalizedText;
+  close: LocalizedText;
+  switchLanguage: LocalizedText;
+  mobileNavigation: LocalizedText;
+  skillDocs: LocalizedText;
+  liveActivity: LocalizedText;
+  viewTechnologies: LocalizedText;
+  openCv: LocalizedText;
+  openCertifications: LocalizedText;
+  verified: LocalizedText;
+  viewOnLinkedin: LocalizedText;
+  verifyRecommendation: LocalizedText;
+  businessRecommendation: LocalizedText;
+  testimonialsCtaBefore: LocalizedText;
+  testimonialsCtaLink: LocalizedText;
+  testimonialsCtaMiddle: LocalizedText;
+  filterAiAutomation: LocalizedText;
+  filterWebSaas: LocalizedText;
+  filterExtensionsTools: LocalizedText;
+  filterAll: LocalizedText;
+  viewWorkflows: LocalizedText;
+  viewDetail: LocalizedText;
+  active: LocalizedText;
 }
 
 export type TestimonialSource = "linkedin" | "direct";

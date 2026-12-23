@@ -36,6 +36,8 @@ export function Hero() {
   const githubAria = useT(siteConfig.labels.openGithub);
   const linkedinAria = useT(siteConfig.labels.openLinkedin);
   const linkedinHref = siteConfig.profile.links.linkedin;
+  const openCv = useT(siteConfig.labels.openCv);
+  const openCertifications = useT(siteConfig.labels.openCertifications);
   const proof = siteConfig.hero.proof;
 
   const { scrollY } = useScroll();
@@ -231,16 +233,8 @@ export function Hero() {
                   >
                     <Link
                       href="/cv"
-                      aria-label={
-                        locale === "es"
-                          ? "Abrir CV (hoja de vida)"
-                          : "Open resume (CV)"
-                      }
-                      title={
-                        locale === "es"
-                          ? "Abrir CV (hoja de vida)"
-                          : "Open resume (CV)"
-                      }
+                      aria-label={openCv}
+                      title={openCv}
                       className="inline-flex items-center justify-center"
                     >
                       <FileText className="h-4 w-4" />
@@ -262,16 +256,8 @@ export function Hero() {
                   >
                     <Link
                       href="/certifications"
-                      aria-label={
-                        locale === "es"
-                          ? "Abrir certificaciones"
-                          : "Open certifications"
-                      }
-                      title={
-                        locale === "es"
-                          ? "Abrir certificaciones"
-                          : "Open certifications"
-                      }
+                      aria-label={openCertifications}
+                      title={openCertifications}
                       className="inline-flex items-center justify-center"
                     >
                       <Award className="h-4 w-4" />

@@ -5,12 +5,14 @@ import { useReducedMotion, motion } from "framer-motion";
 import { Linkedin, ExternalLink, Quote } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
-import { useLocale } from "@/components/shared/locale-provider";
+import { useLocale, useT } from "@/components/shared/locale-provider";
 import SectionDivider from "@/components/shared/section-divider";
 import { fadeUp } from "@/lib/motion";
 import type { Testimonial } from "@/lib/types";
 
 function SourceBadge({ source }: { source: Testimonial["source"] }) {
+  const verifiedLabel = useT(siteConfig.labels.verified);
+
   if (source === "linkedin") {
     return (
       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-700">
@@ -22,7 +24,7 @@ function SourceBadge({ source }: { source: Testimonial["source"] }) {
 
   return (
     <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent-teal/25 bg-accent-teal/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-teal">
-      Verificado
+      {verifiedLabel}
     </span>
   );
 }
@@ -30,6 +32,12 @@ function SourceBadge({ source }: { source: Testimonial["source"] }) {
 export function Testimonials() {
   const { locale } = useLocale();
   const shouldReduceMotion = useReducedMotion();
+  const viewOnLinkedin = useT(siteConfig.labels.viewOnLinkedin);
+  const verifyRecommendation = useT(siteConfig.labels.verifyRecommendation);
+  const businessRecommendation = useT(siteConfig.labels.businessRecommendation);
+  const ctaBefore = useT(siteConfig.labels.testimonialsCtaBefore);
+  const ctaLink = useT(siteConfig.labels.testimonialsCtaLink);
+  const ctaMiddle = useT(siteConfig.labels.testimonialsCtaMiddle);
   const testimonials = siteConfig.testimonials ?? [];
 
   // Regla crítica: si no hay testimonios reales aún, la sección se oculta por completo
@@ -38,13 +46,9 @@ export function Testimonials() {
   }
 
   const sectionConfig = siteConfig.sections.testimonials;
-  const sectionBadge = sectionConfig
-    ? sectionConfig.badge[locale]
-    : "Testimonios";
-  const sectionTitle = sectionConfig
-    ? sectionConfig.title[locale]
-    : "Lo que dicen quienes han trabajado conmigo";
-  const sectionSubtitle = sectionConfig?.subtitle?.[locale] ?? "";
+  const sectionBadge = sectionConfig.badge[locale];
+  const sectionTitle = sectionConfig.title[locale];
+  const sectionSubtitle = sectionConfig.subtitle?.[locale] ?? "";
 
   return (
     <section
@@ -155,19 +159,13 @@ export function Testimonials() {
                         className="flex h-6 items-center gap-1.5 text-xs font-medium text-accent-teal transition-colors hover:text-primary"
                       >
                         {t.source === "linkedin"
-                          ? locale === "es"
-                            ? "Ver en LinkedIn"
-                            : "View on LinkedIn"
-                          : locale === "es"
-                            ? "Verificar recomendación"
-                            : "Verify recommendation"}
+                          ? viewOnLinkedin
+                          : verifyRecommendation}
                         <ExternalLink className="h-3 w-3" />
                       </Link>
                     ) : (
                       <p className="flex h-6 items-center text-xs font-medium text-muted-foreground">
-                        {locale === "es"
-                          ? "Recomendación del negocio"
-                          : "Direct recommendation from the business"}
+                        {businessRecommendation}
                       </p>
                     )}
                   </div>
@@ -180,18 +178,14 @@ export function Testimonials() {
         {/* Footer invitando a dejar reseña */}
         <div className="mt-10 rounded-xl border border-border/50 bg-background/40 p-4 text-center backdrop-blur-sm">
           <p className="text-xs text-muted-foreground">
-            {locale === "es"
-              ? "¿Hemos trabajado juntos en algún proyecto? "
-              : "Have we worked together on a project? "}
+            {ctaBefore}
             <Link
               href="/recommendation"
               className="font-medium text-accent-teal underline underline-offset-2 hover:text-primary"
             >
-              {locale === "es"
-                ? "Déjame una recomendación"
-                : "Leave me a recommendation"}
+              {ctaLink}
             </Link>
-            {locale === "es" ? " o hazlo en " : " or do it on "}
+            {ctaMiddle}
             <Link
               href="https://www.linkedin.com/in/beto18v/details/recommendations/"
               target="_blank"
