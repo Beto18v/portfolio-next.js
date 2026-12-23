@@ -10,7 +10,7 @@ export function LanguageToggle() {
 
   const nextLocale = locale === "es" ? "en" : "es";
   const ariaLabel =
-    nextLocale === "es" ? "Cambiar a español" : "Switch to English";
+    locale === "es" ? "Cambiar a inglés" : "Switch to Spanish";
 
   return (
     <Button
@@ -22,7 +22,7 @@ export function LanguageToggle() {
       aria-label={ariaLabel}
       title={ariaLabel}
     >
-      <FlagIcon locale={nextLocale} />
+      <FlagIcon locale={locale} />
     </Button>
   );
 }

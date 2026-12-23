@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type * as React from "react";
-import { FolderKanban, Cpu, Lightbulb, Mail } from "lucide-react";
+import { FolderKanban, Lightbulb, MessageSquareQuote, Mail } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { contentTop } from "@/lib/scroll";
@@ -12,8 +12,8 @@ import { useLenis } from "./lenis-provider";
 
 const items: { id: string; icon: LucideIcon; label: { es: string; en: string } }[] = [
   { id: siteConfig.sections.projects.id, icon: FolderKanban, label: siteConfig.sections.projects.nav },
-  { id: siteConfig.sections.skills.id, icon: Cpu, label: siteConfig.sections.skills.nav },
   { id: siteConfig.sections.solutions.id, icon: Lightbulb, label: siteConfig.sections.solutions.nav },
+  { id: siteConfig.sections.testimonials.id, icon: MessageSquareQuote, label: siteConfig.sections.testimonials.nav },
   { id: siteConfig.sections.contact.id, icon: Mail, label: siteConfig.sections.contact.nav },
 ];
 

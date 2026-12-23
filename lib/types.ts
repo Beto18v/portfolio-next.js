@@ -238,7 +238,7 @@ export interface SiteConfig {
     skills: SectionText;
     projects: SectionText;
     solutions: SectionText;
-    testimonials?: SectionText;
+    testimonials: SectionText;
     contact: SectionText;
     stats: SectionText;
   };
