@@ -1,10 +1,11 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { LenisProvider } from "@/components/shared/lenis-provider";
 import { Navbar } from "@/components/shared/navbar";
+import { MobileBottomNav } from "@/components/shared/mobile-bottom-nav";
 import { Footer } from "@/components/shared/footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { siteConfig } from "@/lib/site";
@@ -17,6 +18,12 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   variable: "--font-display",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nival.is-a.dev"),
@@ -73,6 +80,7 @@ export default function RootLayout({
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />
+                <MobileBottomNav />
                 <WhatsAppButton />
               </div>
             </LenisProvider>

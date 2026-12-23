@@ -10,6 +10,10 @@ export function WhatsAppButton() {
   if (pathname?.startsWith("/demo")) {
     return null;
   }
+  const isSpecialPage =
+    pathname === "/cv" ||
+    pathname === "/certifications" ||
+    pathname === "/recommendation";
   const { countryCode, number } = siteConfig.contact.whatsapp;
   const defaultMessage = useT(siteConfig.contact.whatsapp.defaultMessage);
   const aria = useT(siteConfig.labels.contactWhatsapp);
@@ -21,7 +25,11 @@ export function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 z-60 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5 sm:right-5"
+      className={
+        isSpecialPage
+          ? "fixed right-4 z-60 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5 sm:right-5"
+          : "fixed right-4 z-60 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 sm:right-5"
+      }
       aria-label={aria}
     >
       <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border/70 bg-primary text-primary-foreground shadow-[0_0_18px_color-mix(in_oklch,var(--accent-teal)_18%,transparent)] transition-all duration-200 hover:scale-110 hover:border-accent/40 hover:shadow-[0_0_18px_color-mix(in_oklch,var(--accent)_18%,transparent)] sm:h-14 sm:w-14">

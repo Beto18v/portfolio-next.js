@@ -9,35 +9,8 @@ import * as React from "react";
 import { useT } from "./locale-provider";
 import { useLenis } from "./lenis-provider";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { contentTop } from "@/lib/scroll";
 
-/**
- * Absolute document top of an element, ignoring transforms. `offsetTop` is
- * relative to the nearest positioned ancestor; the section wrappers in
- * `app/page.tsx` animate in with a `y` transform, so `getBoundingClientRect`
- * would measure a shifted position before that animation settles.
- */
-function absoluteTop(el: HTMLElement): number {
-  let top = 0;
-  let node: HTMLElement | null = el;
-  while (node && node !== document.body) {
-    top += node.offsetTop;
-    node = node.offsetParent as HTMLElement | null;
-  }
-  return top;
-}
-
-function contentTop(el: HTMLElement): number {
-  return absoluteTop(el) + (parseFloat(getComputedStyle(el).paddingTop) || 0);
-}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -45,7 +18,6 @@ export function Navbar() {
     return null;
   }
   const [scrolled, setScrolled] = React.useState(false);
-  const [sheetOpen, setSheetOpen] = React.useState(false);
   const lenis = useLenis();
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const skillsNav = useT(siteConfig.sections.skills.nav);
@@ -108,12 +80,10 @@ export function Navbar() {
    *
    * Position is computed with `contentTop()` — `absoluteTop()` summed through
    * offsetParents plus the section's own padding-top — so every section lands
-   * with its content starting right under the sticky header. Sections pad
-   * themselves differently (`pt-2` skills vs `pt-24` projects), so landing on
-   * the raw element top would leave projects ~170px above its heading; the
-   * `-72` offset = 64px sticky header (`h-16`) + 8px breathing. When Lenis is
-   * not available (reduced motion) we intentionally skip `preventDefault` so
-   * the browser's native anchor handling takes over.
+   * with its content starting right under the sticky header. The `-72` offset
+   * = 64px sticky header (`h-16`) + 8px breathing. When Lenis is not available
+   * (reduced motion) we intentionally skip `preventDefault` so the browser's
+   * native anchor handling takes over.
    */
   const scrollToSection = React.useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>, href: string, delay = 0) => {
@@ -193,45 +163,6 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <LanguageToggle />
           <ThemeToggle />
-          {!isSpecialPage && (
-            <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-9 w-9 rounded-full border-border/70 bg-background/70 backdrop-blur-md"
-                  aria-label="Open navigation menu"
-                >
-                  <Menu className="h-4 w-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="pt-12">
-                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-                <div className="flex flex-col gap-2 px-2">
-                  {navItems.map((item) => (
-                    <SheetClose asChild key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={(event) => {
-                          if (!lenis) return;
-                          event.preventDefault();
-                          setSheetOpen(false);
-                          window.setTimeout(() => {
-                            const el = document.querySelector<HTMLElement>(item.href);
-                            if (!el) return;
-                            lenis.scrollTo(contentTop(el) - 72, { duration: 1.2 });
-                          }, 320);
-                        }}
-                        className="rounded-md px-3 py-2 text-base text-muted-foreground transition-all hover:text-accent-teal hover:bg-accent/40"
-                      >
-                        {item.label}
-                      </Link>
-                    </SheetClose>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
-          )}
         </div>
       </div>
 
