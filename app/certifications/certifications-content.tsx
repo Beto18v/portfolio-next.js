@@ -38,6 +38,8 @@ export function CertificationsContent({
       : "No certifications available at the moment.";
   const verifyLabel =
     locale === "es" ? "Verificar certificado" : "Verify certificate";
+  const credentialLabel =
+    locale === "es" ? "Ver credencial" : "View credential";
   const certificationsCount = (count: number) =>
     count === 1
       ? locale === "es"
@@ -77,26 +79,68 @@ export function CertificationsContent({
                 {...animProps}
               >
                 {activeGroup.certifications.length > 0 ? (
-                  activeGroup.certifications.map((cert, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        "group flex items-center gap-4 rounded-2xl border p-5 shadow-sm backdrop-blur-md transition-all duration-200",
-                        cert.badge?.highlight
-                          ? "border-accent-teal/50 bg-accent-teal/5 shadow-[0_0_28px_color-mix(in_oklch,var(--accent-teal)_18%,transparent)] hover:border-accent-teal/70 hover:bg-accent-teal/10 hover:shadow-[0_0_36px_color-mix(in_oklch,var(--accent-teal)_26%,transparent)]"
-                          : "border-accent-teal/20 bg-card/60 hover:border-accent-teal/40 hover:bg-card/80 hover:shadow-[0_0_28px_color-mix(in_oklch,var(--accent-teal)_12%,transparent)]",
-                      )}
-                    >
-                      {cert.badge ? (
-                        cert.badge.url ? (
-                          <a
-                            href={cert.badge.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={verifyLabel}
-                            className="shrink-0"
-                          >
-                            <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg border border-accent-teal/25 bg-accent-teal/10 transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
+                  activeGroup.certifications.map((cert, i) => {
+                    // PDF certs link to the file; badge-only creds link to the
+                    // verification URL. Sub-label names the action accordingly.
+                    const certHref = cert.file ?? cert.badge?.url;
+                    const certSubLabel = cert.file ? "PDF" : credentialLabel;
+                    // Icon link naming: real certificates verify; badge-only
+                    // credentials are named per-credential (unique + accurate).
+                    const iconAriaLabel = cert.file
+                      ? verifyLabel
+                      : `${cert.title} — ${credentialLabel}`;
+                    const cardText = (
+                      <span className="min-w-0 flex-1">
+                        {cert.badge?.tag && (
+                          <span className="mb-1 inline-flex items-center rounded-full border border-accent-teal/40 bg-accent-teal/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-teal">
+                            {cert.badge.tag}
+                          </span>
+                        )}
+                        <span className="block truncate text-sm font-medium text-foreground">
+                          {cert.title}
+                        </span>
+                        {certHref && (
+                          <span className="block text-xs text-muted-foreground">
+                            {certSubLabel}
+                          </span>
+                        )}
+                      </span>
+                    );
+                    const externalIcon = (
+                      <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent-teal" />
+                    );
+
+                    return (
+                      <div
+                        key={i}
+                        className={cn(
+                          "group flex items-center gap-4 rounded-2xl border p-5 shadow-sm backdrop-blur-md transition-all duration-200",
+                          cert.badge?.highlight
+                            ? "border-accent-teal/50 bg-accent-teal/5 shadow-[0_0_28px_color-mix(in_oklch,var(--accent-teal)_18%,transparent)] hover:border-accent-teal/70 hover:bg-accent-teal/10 hover:shadow-[0_0_36px_color-mix(in_oklch,var(--accent-teal)_26%,transparent)]"
+                            : "border-accent-teal/20 bg-card/60 hover:border-accent-teal/40 hover:bg-card/80 hover:shadow-[0_0_28px_color-mix(in_oklch,var(--accent-teal)_12%,transparent)]",
+                        )}
+                      >
+                        {cert.badge?.image ? (
+                          cert.badge.url ? (
+                            <a
+                              href={cert.badge.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={iconAriaLabel}
+                              className="shrink-0"
+                            >
+                              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg border border-accent-teal/25 bg-accent-teal/10 transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
+                                <Image
+                                  src={cert.badge.image}
+                                  alt={cert.title}
+                                  width={56}
+                                  height={56}
+                                  className="h-full w-full object-contain p-1"
+                                />
+                              </div>
+                            </a>
+                          ) : (
+                            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-accent-teal/25 bg-accent-teal/10 transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
                               <Image
                                 src={cert.badge.image}
                                 alt={cert.title}
@@ -105,48 +149,57 @@ export function CertificationsContent({
                                 className="h-full w-full object-contain p-1"
                               />
                             </div>
+                          )
+                        ) : cert.badge?.url ? (
+                          // URL-only badge (e.g. PDF cert with verification link):
+                          // generic icon becomes the link to the credential.
+                          <a
+                            href={cert.badge.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={iconAriaLabel}
+                            className="shrink-0"
+                          >
+                            <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-accent-teal/25 bg-accent-teal/10 text-accent-teal transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
+                              <Award className="h-5 w-5" />
+                            </div>
                           </a>
                         ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-accent-teal/25 bg-accent-teal/10 transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
-                            <Image
-                              src={cert.badge.image}
-                              alt={cert.title}
-                              width={56}
-                              height={56}
-                              className="h-full w-full object-contain p-1"
-                            />
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-accent-teal/25 bg-accent-teal/10 text-accent-teal transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
+                            <Award className="h-5 w-5" />
                           </div>
-                        )
-                      ) : (
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-accent-teal/25 bg-accent-teal/10 text-accent-teal transition-colors group-hover:border-accent-teal/40 group-hover:bg-accent-teal/15">
-                          <Award className="h-5 w-5" />
-                        </div>
-                      )}
+                        )}
 
-                      <Link
-                        href={cert.file}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${cert.title} (PDF)`}
-                        className="flex min-w-0 flex-1 items-center gap-4"
-                      >
-                        <span className="min-w-0 flex-1">
-                          {cert.badge?.tag && (
-                            <span className="mb-1 inline-flex items-center rounded-full border border-accent-teal/40 bg-accent-teal/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-teal">
-                              {cert.badge.tag}
-                            </span>
-                          )}
-                          <span className="block truncate text-sm font-medium text-foreground">
-                            {cert.title}
-                          </span>
-                          <span className="block text-xs text-muted-foreground">
-                            PDF
-                          </span>
-                        </span>
-                        <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent-teal" />
-                      </Link>
-                    </div>
-                  ))
+                        {cert.file ? (
+                          <Link
+                            href={cert.file}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${cert.title} (PDF)`}
+                            className="flex min-w-0 flex-1 items-center gap-4"
+                          >
+                            {cardText}
+                            {externalIcon}
+                          </Link>
+                        ) : cert.badge?.url ? (
+                          <a
+                            href={cert.badge.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${cert.title} — ${credentialLabel}`}
+                            className="flex min-w-0 flex-1 items-center gap-4"
+                          >
+                            {cardText}
+                            {externalIcon}
+                          </a>
+                        ) : (
+                          <div className="flex min-w-0 flex-1 items-center gap-4">
+                            {cardText}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
                 ) : (
                   <p className="col-span-full text-center text-sm text-muted-foreground">
                     {emptyLabel}

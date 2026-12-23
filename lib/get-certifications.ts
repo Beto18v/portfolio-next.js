@@ -3,7 +3,7 @@ import path from "path";
 
 export interface CertificationBadge {
   /** Badge image (public path) shown instead of the generic icon. */
-  image: string;
+  image?: string;
   /** Optional external verification URL (e.g. Credly). */
   url?: string;
   /** Optional label/tag shown on the card (e.g. "Título Oficial"). */
@@ -14,8 +14,27 @@ export interface CertificationBadge {
 
 export interface Certification {
   title: string;
-  file: string;
+  /** PDF path (public). Absent for badge-only credentials (no certificate file). */
+  file?: string;
   badge?: CertificationBadge;
+}
+
+/**
+ * Config-only credential defined in order.json `extras` (badge + URL, no PDF
+ * in the folder). Rendered like any other certification card; its links point
+ * at the verification URL instead of a certificate file. `url` is required —
+ * an extra without a verification path cannot be validated by a visitor.
+ */
+export interface ExtraCredential {
+  title: string;
+  /** Badge image (public path). Omitted → linked generic Award icon. */
+  image?: string;
+  /** External verification URL (e.g. credential.net share link). Required. */
+  url: string;
+  /** Optional label/tag shown on the card. */
+  tag?: string;
+  /** Whether this card should have distinctive highlighted styling. */
+  highlight?: boolean;
 }
 
 export interface CertificationGroup {
@@ -57,23 +76,24 @@ function readBadges(): Record<string, CertificationBadge> {
       for (const [title, value] of Object.entries(raw.badges)) {
         if (typeof value === "string") {
           badges[normalizeKey(title)] = { image: value };
-        } else if (
-          value &&
-          typeof value === "object" &&
-          typeof (value as { image?: unknown }).image === "string"
-        ) {
+        } else if (value && typeof value === "object") {
           const { image, url, tag, highlight } = value as {
-            image: string;
+            image?: unknown;
             url?: unknown;
             tag?: unknown;
             highlight?: unknown;
           };
-          badges[normalizeKey(title)] = {
-            image,
-            url: typeof url === "string" ? url : undefined,
-            tag: typeof tag === "string" ? tag : undefined,
-            highlight: Boolean(highlight),
-          };
+          const img = typeof image === "string" ? image : undefined;
+          const link = typeof url === "string" ? url : undefined;
+          // Accept image-only, url-only (e.g. PDF cert with verification link) or both.
+          if (img || link) {
+            badges[normalizeKey(title)] = {
+              image: img,
+              url: link,
+              tag: typeof tag === "string" ? tag : undefined,
+              highlight: Boolean(highlight),
+            };
+          }
         }
       }
       return badges;
@@ -132,6 +152,51 @@ function normalizeKey(s: string): string {
 }
 
 /**
+ * Config-only credentials per group (order.json `extras`): badge + URL, no
+ * PDF file on disk. Group name → credential definitions in display order
+ * (final order is still driven by `items` like every other certification).
+ */
+function readExtras(): Record<string, ExtraCredential[]> {
+  try {
+    const raw = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
+    if (raw && typeof raw.extras === "object" && raw.extras !== null) {
+      const result: Record<string, ExtraCredential[]> = {};
+      for (const [group, list] of Object.entries(raw.extras)) {
+        if (!Array.isArray(list)) continue;
+        const entries: ExtraCredential[] = [];
+        for (const item of list) {
+          if (!item || typeof item !== "object") continue;
+          const { title, image, url, tag, highlight } = item as {
+            title?: unknown;
+            image?: unknown;
+            url?: unknown;
+            tag?: unknown;
+            highlight?: unknown;
+          };
+          if (typeof title !== "string" || !title.trim()) continue;
+          const link = typeof url === "string" ? url : undefined;
+          // Every extra must be verifiable: URL required, image optional
+          // (falls back to the linked generic Award icon in the UI).
+          if (!link) continue;
+          entries.push({
+            title,
+            image: typeof image === "string" ? image : undefined,
+            url: link,
+            tag: typeof tag === "string" ? tag : undefined,
+            highlight: Boolean(highlight),
+          });
+        }
+        if (entries.length > 0) result[normalizeKey(group)] = entries;
+      }
+      return result;
+    }
+  } catch {
+    // missing or invalid → no extras
+  }
+  return {};
+}
+
+/**
  * Logo slug from an institution folder name, matching the convention
  * `public/certifications/logos/{slug}-logo.png` ("Big School" → "bigschool").
  */
@@ -156,15 +221,51 @@ function encodeSegment(segment: string): string {
   return encodeURI(segment).replace(/#/g, "%23");
 }
 
+/**
+ * Badge for a PDF-backed cert that may also exist in `extras`: the PDF's own
+ * badge config wins per field, the extra fills any gap (typically the
+ * verification URL), so a title collision never silently drops data.
+ */
+function mergeExtraBadge(
+  primary: CertificationBadge | undefined,
+  fallback: ExtraCredential | undefined,
+): CertificationBadge | undefined {
+  if (!primary) {
+    return fallback
+      ? {
+          image: fallback.image,
+          url: fallback.url,
+          tag: fallback.tag,
+          highlight: fallback.highlight,
+        }
+      : undefined;
+  }
+  if (!fallback) return primary;
+  return {
+    image: primary.image ?? fallback.image,
+    url: primary.url ?? fallback.url,
+    tag: primary.tag ?? fallback.tag,
+    highlight: primary.highlight || fallback.highlight,
+  };
+}
+
 function readCertifications(
   folder: string,
   badges: Record<string, CertificationBadge>,
   itemsOrder: Record<string, string[]>,
+  extras: Record<string, ExtraCredential[]>,
 ): Certification[] {
   const folderPath = path.join(CERTS_DIR, folder);
   const preferred = itemsOrder[normalizeKey(folder)] ?? [];
 
-  return fs
+  const extrasByKey = new Map(
+    (extras[normalizeKey(folder)] ?? []).map((e) => [
+      normalizeKey(e.title),
+      e,
+    ]),
+  );
+
+  const fromPdfs: Certification[] = fs
     .readdirSync(folderPath)
     .filter((f) => f.toLowerCase().endsWith(".pdf"))
     .map((f) => {
@@ -172,20 +273,39 @@ function readCertifications(
       return {
         title,
         file: `/certifications/${encodeSegment(folder)}/${encodeSegment(f)}`,
-        badge: badges[normalizeKey(title)],
+        badge: mergeExtraBadge(
+          badges[normalizeKey(title)],
+          extrasByKey.get(normalizeKey(title)),
+        ),
       };
-    })
-    .sort((a, b) => {
-      const normA = normalizeKey(a.title);
-      const normB = normalizeKey(b.title);
-      const indexA = preferred.indexOf(normA);
-      const indexB = preferred.indexOf(normB);
-
-      if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-      if (indexA !== -1) return -1;
-      if (indexB !== -1) return 1;
-      return a.title.localeCompare(b.title, "es");
     });
+
+  // Config-only credentials without a matching PDF on disk (the PDF path
+  // above already absorbed any colliding extra via mergeExtraBadge).
+  const pdfKeys = new Set(fromPdfs.map((c) => normalizeKey(c.title)));
+  const fromExtras: Certification[] = [...extrasByKey.entries()]
+    .filter(([key]) => !pdfKeys.has(key))
+    .map(([, e]) => ({
+      title: e.title,
+      badge: {
+        image: e.image,
+        url: e.url,
+        tag: e.tag,
+        highlight: e.highlight,
+      },
+    }));
+
+  return [...fromPdfs, ...fromExtras].sort((a, b) => {
+    const normA = normalizeKey(a.title);
+    const normB = normalizeKey(b.title);
+    const indexA = preferred.indexOf(normA);
+    const indexB = preferred.indexOf(normB);
+
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    return a.title.localeCompare(b.title, "es");
+  });
 }
 
 export function getCertificationGroups(): CertificationGroup[] {
@@ -203,13 +323,14 @@ export function getCertificationGroups(): CertificationGroup[] {
     const order = readOrder();
     const badges = readBadges();
     const itemsOrder = readItemsOrder();
+    const extras = readExtras();
     const sortedFolders = [...folders].sort((a, b) => a.localeCompare(b, "es"));
     const ordered = order.filter((name) => folders.includes(name));
     const unlisted = sortedFolders.filter((name) => !ordered.includes(name));
 
     return [...ordered, ...unlisted].map((name) => ({
       name,
-      certifications: readCertifications(name, badges, itemsOrder),
+      certifications: readCertifications(name, badges, itemsOrder, extras),
       logo: readLogo(name),
     }));
   } catch {

@@ -2,6 +2,7 @@
 
 import { useLocale } from "@/components/shared/locale-provider";
 import { getCvData } from "@/lib/cv-data";
+import type { Certification } from "@/lib/get-certifications";
 import type { Locale } from "@/lib/types";
 import { Download, ExternalLink, MapPin, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { useRouter } from "next/navigation";
 export function CvContent({
   certifications,
 }: {
-  certifications: { title: string; file: string }[];
+  certifications: Certification[];
 }) {
   const { locale } = useLocale();
   const data = getCvData(locale as Locale);
@@ -145,19 +146,28 @@ export function CvContent({
           <h2 className="section-heading">{labels.sectionCertifications}</h2>
 
           <div className="space-y-1.5">
-            {certifications.map((cert, i) => (
-              <div key={i} className="flex items-center gap-2 text-[0.88rem]">
-                <ExternalLink className="h-3 w-3 shrink-0 text-slate-400" />
-                <a
-                  href={cert.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
-                >
-                  {cert.title}
-                </a>
-              </div>
-            ))}
+            {certifications.map((cert, i) => {
+              const href = cert.file ?? cert.badge?.url;
+              return (
+                <div key={i} className="flex items-center gap-2 text-[0.88rem]">
+                  {href && (
+                    <ExternalLink className="h-3 w-3 shrink-0 text-slate-400" />
+                  )}
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
+                    >
+                      {cert.title}
+                    </a>
+                  ) : (
+                    <span className="text-slate-600">{cert.title}</span>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 

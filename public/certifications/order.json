@@ -1,8 +1,11 @@
 {
-  "order": ["Sena", "AWS", "OpenAI", "IBM", "Codigo Facilito", "Big School"],
+  "order": ["Sena", "OpenAI", "AWS", "IBM", "Codigo Facilito", "Big School"],
   "items": {
     "Sena": [
       "Tecnólogo en Análisis y Desarrollo de Software",
+      "Implementación de herramientas de inteligencia artificial en la optimización de la productividad",
+      "Algoritmo de agrupamiento no supervisado k-means con python",
+      "Gestión del riesgo de ciberseguridad organizacional",
       "Aplicación de la Calidad del Software en el Proceso de Desarrollo",
       "Mitigación y Prevención de Amenazas en Ciberseguridad",
       "Apropiación de Conceptos en Ciberseguridad"
@@ -13,7 +16,14 @@
       "La era de los agentes de IA",
       "De gamer a experto AWS"
     ],
-    "OpenAI": ["Build With AI - OpenAI API Pathway Completion"],
+    "OpenAI": [
+      "OpenAI Advanced API Practitioner",
+      "Build With AI - OpenAI API Pathway Completion",
+      "Agents and Workflows",
+      "OpenAI Foundational Knowledge",
+      "Applied AI Foundations",
+      "AI Foundations"
+    ],
     "Codigo Facilito": [
       "Curso de AI Engineer",
       "Langchain, el framework de IA para desarrolladores",
@@ -27,18 +37,50 @@
     ]
   },
   "cv": [
+    "OpenAI Advanced API Practitioner",
     "Amazon Q Developer Fundamentals (AWS)",
     "IBM AI Fundamentals Foundations",
-    "Build With AI - OpenAI API Pathway Completion",
     "Desarrollo con IA - Programa con Agentes",
-    "Langchain, el framework de IA para desarrolladores",
-    "Aplicación de la Calidad del Software en el Proceso de Desarrollo"
+    "Langchain, el framework de IA para desarrolladores"
   ],
+  "extras": {
+    "OpenAI": [
+      {
+        "title": "OpenAI Advanced API Practitioner",
+        "image": "/badges/openai/openai-advanced-api-practitioner.png",
+        "url": "https://oaipartnernetwork.credential.net/8ca0bb0f-ea5f-4d21-b6b5-f31bb727fb08#acc.h6JgypmX",
+        "highlight": true
+      },
+      {
+        "title": "Agents and Workflows",
+        "image": "/badges/openai/agents-and-workflows.png",
+        "url": "https://oaipartnernetwork.credential.net/941b3daf-97a1-484f-9a1a-b3f62cd14baa#acc.1OanIts7"
+      },
+      {
+        "title": "OpenAI Foundational Knowledge",
+        "image": "/badges/openai/openai-foundational-knowledge.png",
+        "url": "https://oaipartnernetwork.credential.net/f04c4cd8-b917-46f4-90f5-76f41b3bf3b3#acc.3q4RZfsu"
+      },
+      {
+        "title": "Applied AI Foundations",
+        "image": "/badges/openai/applied-ai-foundations.png",
+        "url": "https://oaipartnernetwork.credential.net/97f6ac4d-0c61-4a50-a9cc-58acec25499f#acc.fgv2YOdu"
+      },
+      {
+        "title": "AI Foundations",
+        "image": "/badges/openai/ai-foundations.png",
+        "url": "https://oaipartnernetwork.credential.net/241b764b-bf84-4c69-a0fb-39d05cabcd87#acc.HXO5L3VP"
+      }
+    ]
+  },
   "badges": {
     "Tecnólogo en Análisis y Desarrollo de Software": {
       "image": "/certifications/logos/sena-logo.png",
       "tag": "Título Oficial",
       "highlight": true
+    },
+    "Build With AI - OpenAI API Pathway Completion": {
+      "url": "https://oaipartnernetwork.credential.net/cbf4cb80-0026-40aa-b75a-72740791cdf8#acc.SXsbJvcQ"
     },
     "IBM AI Fundamentals Foundations": {
       "image": "/badges/ibm/ai-fundamentals-foundations-for-understanding-ai.png",
