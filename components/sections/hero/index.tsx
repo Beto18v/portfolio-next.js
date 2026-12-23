@@ -2,7 +2,14 @@
 
 import { siteConfig } from "@/lib/site";
 import Link from "next/link";
-import { Github, MapPin, FileText, Award, CalendarClock } from "lucide-react";
+import {
+  Github,
+  Linkedin,
+  MapPin,
+  FileText,
+  Award,
+  CalendarClock,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale, useT } from "@/components/shared/locale-provider";
 import {
@@ -26,8 +33,9 @@ export function Hero() {
   const status = siteConfig.profile.status?.[locale] ?? "";
   const location = siteConfig.profile.location?.[locale] ?? null;
   const primaryLabel = useT(siteConfig.hero.primaryCTA.label);
-  const secondaryLabel = useT(siteConfig.hero.secondaryCTA.label);
   const githubAria = useT(siteConfig.labels.openGithub);
+  const linkedinAria = useT(siteConfig.labels.openLinkedin);
+  const linkedinHref = siteConfig.profile.links.linkedin;
   const proof = siteConfig.hero.proof;
 
   const { scrollY } = useScroll();
@@ -169,20 +177,46 @@ export function Hero() {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="h-11 rounded-full border-border/70 px-7 hover:border-primary/40"
+                    className="h-11 w-11 rounded-full border-border/70 p-0 hover:border-primary/40"
                   >
                     <Link
                       href={siteConfig.hero.secondaryCTA.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={githubAria}
+                      title={githubAria}
                     >
                       <Github className="h-4 w-4" />
-                      {secondaryLabel}
                     </Link>
                   </Button>
                 </motion.span>
               </MagneticButton>
+              {linkedinHref && (
+                <MagneticButton>
+                  <motion.span
+                    style={{ display: "inline-flex" }}
+                    whileHover={springScale}
+                    whileTap={springTapScale}
+                  >
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="h-11 w-11 rounded-full border-border/70 p-0 hover:border-primary/40"
+                    >
+                      <Link
+                        href={linkedinHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={linkedinAria}
+                        title={linkedinAria}
+                      >
+                        <Linkedin className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </motion.span>
+                </MagneticButton>
+              )}
               <MagneticButton>
                 <motion.span
                   style={{ display: "inline-flex" }}
@@ -193,18 +227,23 @@ export function Hero() {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="h-11 rounded-full border-border/70 px-7 hover:border-primary/40"
+                    className="h-11 w-11 rounded-full border-border/70 p-0 hover:border-primary/40"
                   >
                     <Link
                       href="/cv"
                       aria-label={
                         locale === "es"
-                          ? "Ver currículum (CV)"
-                          : "View resume (CV)"
+                          ? "Abrir CV (hoja de vida)"
+                          : "Open resume (CV)"
                       }
+                      title={
+                        locale === "es"
+                          ? "Abrir CV (hoja de vida)"
+                          : "Open resume (CV)"
+                      }
+                      className="inline-flex items-center justify-center"
                     >
                       <FileText className="h-4 w-4" />
-                      CV
                     </Link>
                   </Button>
                 </motion.span>
@@ -219,18 +258,23 @@ export function Hero() {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="h-11 rounded-full border-border/70 px-7 hover:border-primary/40"
+                    className="h-11 w-11 rounded-full border-border/70 p-0 hover:border-primary/40"
                   >
                     <Link
                       href="/certifications"
                       aria-label={
                         locale === "es"
-                          ? "Ver certificaciones"
-                          : "View certifications"
+                          ? "Abrir certificaciones"
+                          : "Open certifications"
                       }
+                      title={
+                        locale === "es"
+                          ? "Abrir certificaciones"
+                          : "Open certifications"
+                      }
+                      className="inline-flex items-center justify-center"
                     >
                       <Award className="h-4 w-4" />
-                      {locale === "es" ? "Certificaciones" : "Certifications"}
                     </Link>
                   </Button>
                 </motion.span>
