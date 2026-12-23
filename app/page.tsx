@@ -1,7 +1,6 @@
 "use client";
 
 import { Hero } from "@/components/sections/hero";
-import { Skills } from "@/components/sections/skills";
 import { Stats } from "@/components/sections/stats";
 import { Projects } from "@/components/sections/projects";
 import { Solutions } from "@/components/sections/solutions";
@@ -11,7 +10,6 @@ import { Contact } from "@/components/sections/contact";
 const sections = [
   { id: "projects", Component: Projects },
   { id: "stats", Component: Stats },
-  { id: "skills", Component: Skills },
   { id: "solutions", Component: Solutions },
   { id: "testimonials", Component: Testimonials },
   { id: "contact", Component: Contact },

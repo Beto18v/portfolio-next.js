@@ -12,7 +12,7 @@ export interface Skill {
 export interface CoreExpertise {
   title: LocalizedText;
   description: LocalizedText;
-  skills: string[];
+  skills: LocalizedText[];
 }
 
 export interface SkillCategory {

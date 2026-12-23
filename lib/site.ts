@@ -82,12 +82,12 @@ export const siteConfig: SiteConfig = {
         en: "Expertise",
       },
       title: {
-        es: "Core Expertise",
-        en: "Core Expertise",
+        es: "Tecnologías y especialización",
+        en: "Technologies & expertise",
       },
       subtitle: {
-        es: "Especializado en inteligencia artificial aplicada, agentes inteligentes, automatización y desarrollo full stack moderno.",
-        en: "Specialized in applied AI, intelligent agents, automation and modern full stack development.",
+        es: "Las herramientas con las que construyo y las áreas en las que trabajo todos los días.",
+        en: "The tools I build with and the areas I work in every day.",
       },
     },
     projects: {
@@ -184,24 +184,22 @@ export const siteConfig: SiteConfig = {
   },
   coreExpertise: {
     title: {
-      es: "AI Engineering",
-      en: "AI Engineering",
+      es: "IA aplicada",
+      en: "Applied AI",
     },
     description: {
-      es: "Desarrollo soluciones con IA, automatización e integraciones.",
-      en: "I build solutions with AI, automation, and integrations.",
+      es: "Resuelvo problemas con IA, automatización e integraciones.",
+      en: "I solve problems with AI, automation, and integrations.",
     },
     skills: [
-      "AI Agents",
-      "AI Integration",
-      "Prompt Engineering",
-      "Knowledge Assistants",
-      "MCP",
-      "Tool Calling",
-      "Function Calling",
-      "Workflow Automation",
-      "Business Automation",
-      "API Design",
+      { es: "Agentes de IA", en: "AI agents" },
+      { es: "Integración de IA", en: "AI integration" },
+      { es: "Asistentes con tu información", en: "Knowledge assistants" },
+      { es: "Automatización de flujos", en: "Workflow automation" },
+      { es: "Conexión de herramientas", en: "Tool integration" },
+      { es: "Diseño de APIs", en: "API design" },
+      { es: "MCP", en: "MCP" },
+      { es: "Automatización de procesos", en: "Process automation" },
     ],
   },
   stats: [
@@ -348,8 +346,8 @@ export const siteConfig: SiteConfig = {
     {
       id: "ai-llm",
       title: {
-        es: "AI Engineering",
-        en: "AI Engineering",
+        es: "IA aplicada",
+        en: "Applied AI",
       },
       skills: [
         {
@@ -433,8 +431,8 @@ export const siteConfig: SiteConfig = {
     {
       id: "devops-cloud",
       title: {
-        es: "DevOps & Cloud",
-        en: "DevOps & Cloud",
+        es: "DevOps y nube",
+        en: "DevOps & cloud",
       },
       skills: [
         {
