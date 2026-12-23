@@ -44,7 +44,6 @@ const project: Project = {
     es: "Chrome Web Store",
     en: "Chrome Web Store",
   },
-  featured: false,
   isProduction: true,
   category: "production",
   technicalDetails: {

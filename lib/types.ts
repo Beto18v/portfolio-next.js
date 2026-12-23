@@ -68,7 +68,6 @@ export interface ProjectLinks {
   code?: ProjectCodeLink;
   demo?: string;
   download?: string;
-  extraLinks?: SubModuleLink[];
 }
 
 export interface StatsMetric {
@@ -92,26 +91,6 @@ export interface ProjectMetric {
   value: string;
 }
 
-export interface SubModuleLink {
-  label: LocalizedText;
-  href: string;
-  icon?: "store" | "download" | "github" | "external";
-}
-
-export interface ProjectSubModule {
-  id: string;
-  name: string;
-  icon: "shield" | "video" | "moon";
-  image?: string;
-  imageAlt?: LocalizedText;
-  badge?: LocalizedText;
-  tagline: LocalizedText;
-  description: LocalizedText;
-  businessModel?: LocalizedText;
-  tags: string[];
-  links: SubModuleLink[];
-}
-
 export interface ProjectTechnicalDetails {
   commercialImpact: {
     problem: LocalizedText;
@@ -126,7 +105,6 @@ export interface ProjectTechnicalDetails {
     }>;
     challengesSolved?: LocalizedText[];
   };
-  highlights?: LocalizedText[];
   metrics?: ProjectMetric[];
 }
 
@@ -139,8 +117,6 @@ export interface Project {
   imageAlt: LocalizedText;
   tags: string[];
   links: ProjectLinks;
-  featured: boolean;
-  isStar?: boolean;
   /** Display an "in production" badge in project cards */
   isProduction?: boolean;
   /** Where this project lives in the portfolio narrative */
@@ -151,10 +127,6 @@ export interface Project {
   statusBadge?: LocalizedText;
   /** Per-project override for the demo button label (e.g. "Visit Site") */
   demoLabel?: LocalizedText;
-  /** Optional placeholder stats shown in the info panel (fill with real data) */
-  metrics?: ProjectMetric[];
-  features?: string[];
-  subModules?: ProjectSubModule[];
   technicalDetails?: ProjectTechnicalDetails;
 }
 
@@ -180,34 +152,14 @@ export interface FooterConfig {
 }
 
 export interface Labels {
-  code: LocalizedText;
-  frontend: LocalizedText;
-  backend: LocalizedText;
   liveDemo: LocalizedText;
-  averageByCategory: LocalizedText;
-  topSkills: LocalizedText;
   toggleTheme: LocalizedText;
-  toggleLanguage: LocalizedText;
   contactEmail: LocalizedText;
   openGithub: LocalizedText;
   openLinkedin: LocalizedText;
-  viewProjects: LocalizedText;
-  openCode: LocalizedText;
-  openDemo: LocalizedText;
   contactWhatsapp: LocalizedText;
-  whatsappLabel: LocalizedText;
-  whatsappInline: LocalizedText;
-  statsExperience: LocalizedText;
-  statsProjects: LocalizedText;
-  statsTechnologies: LocalizedText;
-  statsClients: LocalizedText;
-  viewDetails: LocalizedText;
-  features: LocalizedText;
   technologies: LocalizedText;
-  coreStackTitle: LocalizedText;
-  coreStackDesc: LocalizedText;
   inProduction: LocalizedText;
-  otherProjects: LocalizedText;
   prevProject: LocalizedText;
   nextProject: LocalizedText;
   goBack: LocalizedText;

@@ -31,7 +31,6 @@ const project: Project = {
       backend: "https://github.com/Beto18v/Chatbot-service-Prod.git",
     },
   },
-  featured: true,
   category: "academic",
 };
 

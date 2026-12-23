@@ -18,9 +18,3 @@ export const staggerContainer: Variants = {
     },
   },
 };
-
-export const springHover = {
-  type: "spring" as const,
-  stiffness: 300,
-  damping: 15,
-};

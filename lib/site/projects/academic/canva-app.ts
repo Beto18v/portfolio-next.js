@@ -28,7 +28,6 @@ const project: Project = {
   links: {
     code: "https://github.com/Beto18v/Canva-app",
   },
-  featured: true,
   category: "academic",
 };
 

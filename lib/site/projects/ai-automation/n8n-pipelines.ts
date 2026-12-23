@@ -35,7 +35,6 @@ const project: Project = {
     "Google Drive",
   ],
   links: {},
-  featured: false,
   isProduction: true,
   category: "production",
 };

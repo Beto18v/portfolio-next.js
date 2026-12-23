@@ -37,7 +37,6 @@ const project: Project = {
     "POS",
   ],
   links: {},
-  featured: false,
   isProduction: true,
   category: "production",
   technicalDetails: {

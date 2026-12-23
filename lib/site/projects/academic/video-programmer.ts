@@ -26,7 +26,6 @@ const project: Project = {
   links: {
     code: "https://github.com/Beto18v/Video-Programmer",
   },
-  featured: true,
   category: "academic",
 };
 

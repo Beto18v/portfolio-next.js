@@ -42,7 +42,6 @@ const project: Project = {
     es: "Descargar (ZIP)",
     en: "Download (ZIP)",
   },
-  featured: false,
   isProduction: true,
   category: "production",
   technicalDetails: {

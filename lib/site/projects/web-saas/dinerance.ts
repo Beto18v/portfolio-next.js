@@ -47,8 +47,6 @@ const project: Project = {
     es: "Ver sitio",
     en: "Visit Site",
   },
-  featured: true,
-  isStar: true,
   isProduction: true,
   category: "production",
   technicalDetails: {
