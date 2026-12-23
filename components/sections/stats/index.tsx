@@ -164,11 +164,6 @@ export function Stats() {
                   type="button"
                   onClick={() => setSkillsOpen(true)}
                   aria-haspopup="dialog"
-                  aria-label={
-                    locale === "es"
-                      ? "Ver tecnologías dominadas"
-                      : "View mastered technologies"
-                  }
                   className={`${cardClasses} group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`}
                 >
                   {cardContent}

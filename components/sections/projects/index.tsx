@@ -497,7 +497,6 @@ function ProjectInfo({
   const { locale } = useLocale();
   const liveDemoLabel = useT(siteConfig.labels.liveDemo);
   const technologiesLabel = useT(siteConfig.labels.technologies);
-  const demoAriaPrefix = useT(siteConfig.labels.openDemo);
   const demoLabel = project.demoLabel
     ? project.demoLabel[locale]
     : liveDemoLabel;
@@ -533,7 +532,7 @@ function ProjectInfo({
 
       {/* Technologies (max 6-7 tags) */}
       <div>
-        <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">
+        <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/90">
           {technologiesLabel}
         </h4>
         <div className="flex flex-wrap gap-1.5">
@@ -568,7 +567,7 @@ function ProjectInfo({
               href={project.links.demo}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${demoAriaPrefix} ${project.title[locale]}`}
+              aria-label={`${demoLabel}: ${project.title[locale]}`}
             >
               {isStoreLink && <Store className="h-3.5 w-3.5" />}
               {isDownloadLink && <Download className="h-3.5 w-3.5" />}

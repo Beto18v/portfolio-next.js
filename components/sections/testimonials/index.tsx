@@ -13,7 +13,7 @@ import type { Testimonial } from "@/lib/types";
 function SourceBadge({ source }: { source: Testimonial["source"] }) {
   if (source === "linkedin") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-400">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-700">
         <Linkedin className="h-3 w-3" />
         LinkedIn
       </span>
