@@ -171,10 +171,10 @@ export function Projects() {
   return (
     <section
       id={siteConfig.sections.projects.id}
-      className="scroll-mt-20 px-4 pb-10 pt-20 md:px-6"
+      className="scroll-mt-20 px-4 pb-10 pt-24 md:px-6"
     >
       <SectionDivider variant="terminal" label={badge.toLowerCase()} />
-      <div className="mx-auto mt-6 w-full max-w-6xl">
+      <div className="mx-auto mt-8 w-full max-w-6xl">
         {/* ─── Section Header + Filter Tabs in Header ─── */}
         <div className="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <motion.div

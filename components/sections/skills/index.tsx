@@ -123,7 +123,7 @@ export function Skills() {
     <section
       ref={sectionRef}
       id={siteConfig.sections.skills.id}
-      className="scroll-mt-16 px-4 pb-10 pt-2 md:px-6"
+      className="scroll-mt-20 px-4 pb-10 pt-24 md:px-6"
     >
       <SectionDivider variant="terminal" label={sectionBadge.toLowerCase()} />
       <div className="mx-auto mt-8 w-full max-w-6xl">

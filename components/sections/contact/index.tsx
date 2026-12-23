@@ -23,7 +23,7 @@ export function Contact() {
   return (
     <section
       id={siteConfig.sections.contact.id}
-      className="scroll-mt-20 px-4 pb-12 pt-24 md:px-6 relative overflow-hidden"
+      className="scroll-mt-20 px-4 pb-10 pt-24 md:px-6 relative overflow-hidden"
     >
       <SectionDivider variant="glow" label={sectionBadge.toLowerCase()} />
       <motion.div
