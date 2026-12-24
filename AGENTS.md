@@ -69,6 +69,11 @@ Antes de dar por finalizada cualquier modificación en el código o responder al
    ```
    *Cero errores de linter permitidos. Se corre al finalizar cada implementación, antes de reportar o proponer un commit.*
 
+4. **Actualización del README:**
+   * Después de cada implementación, revisar si [`README.md`](file:///README.md) sigue siendo correcto y actualizarlo si es necesario.
+   * Actualizarlo cuando el cambio afecte secciones o páginas, funcionalidades, tecnologías o dependencias, scripts, variables de entorno, estructura del proyecto, forma de editar contenido, tests o despliegue.
+   * Si el cambio no afecta nada de lo anterior, no hace falta tocarlo.
+
 ---
 
 ## 4. Desarrollo Modular por Partes
